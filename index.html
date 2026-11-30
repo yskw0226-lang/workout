@@ -69,7 +69,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 button.row:active,.row.tap:active{background:var(--s2)}
 .grow{flex:1;min-width:0}
 .t{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.s{font-size:13px;color:var(--t2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s{font-size:13px;color:var(--t2);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .val{color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
 .chev{color:var(--t3);width:16px;height:16px}
 .accent{color:var(--accent)}.warn{color:var(--warn)}.muted{color:var(--t2)}
@@ -86,7 +86,7 @@ button.row:active,.row.tap:active{background:var(--s2)}
 .pfc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 .pfc .pc{min-width:0}
 .pfc .v{font-size:22px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
-.pfc .v small{font-size:13px;color:var(--t2);font-weight:500;margin-left:2px}
+.pfc .v small{font-size:13px;color:var(--t2);font-weight:500;margin-left:4px}
 .pfc .tg{font-size:13px;color:var(--t2);margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .kc{color:var(--t2);font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
 .plus{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
@@ -214,7 +214,7 @@ nav.tb button.on{color:var(--accent)}
 .in{width:100%;padding:12px 16px;font-size:17px}
 .search{position:relative}
 .search svg{position:absolute;left:12px;top:50%;margin-top:-9px;width:18px;height:18px;color:var(--t2)}
-.search input{padding-left:38px}
+.search input{padding-left:40px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;height:32px;padding:0 16px;border-radius:99px;background:var(--s2);font-size:15px;font-weight:500;color:var(--t2)}
@@ -260,7 +260,7 @@ nav.tb button.on{color:var(--accent)}
 .share-btn svg{width:17px;height:17px}
 .bal3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .bal3>div{min-width:0}
-.bal3 .u{font-size:13px;color:var(--t2);margin-top:2px}
+.bal3 .u{font-size:13px;color:var(--t2);margin-top:4px}
 .bal3 .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
 .cmp{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:13px;color:var(--t2)}
 .cmp .bar{flex:1;margin:0}
@@ -291,7 +291,7 @@ details.bd .sub{margin-top:4px}
 .brandmark svg{border-radius:5px}
 .budget{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:end;gap:4px;margin-top:16px;padding:12px;border-radius:12px;background:var(--s2)}
 .budget .v{font-size:17px;font-weight:600;margin-top:4px}
-.budget .op{color:var(--t3);font-size:15px;padding-bottom:1px}
+.budget .op{color:var(--t3);font-size:15px}
 .maintbox{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:12px 16px;border-radius:12px;background:var(--s2);margin-bottom:8px}
 .maintbox .v{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
 .maintbox .v small{font-size:13px;color:var(--t2);font-weight:500}
@@ -331,7 +331,7 @@ details.bd .sub{margin-top:4px}
 .wcard .t{font-size:17px;font-weight:600;margin-top:4px}
 .wv{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:4px;white-space:nowrap}.wv small{font-size:15px;font-weight:500;color:var(--t2);margin-left:4px}
 .wv .wd{font-size:15px;font-weight:600;margin-left:8px}.wd.accent{color:var(--accent)}.wd.warn{color:var(--warn)}
-.wbtn{flex:0 0 auto;font-size:15px;font-weight:600;color:var(--accent);padding:8px 14px;border-radius:18px;background:var(--s2);white-space:nowrap}.wkadj .wbtn{background:var(--accent);color:#fff}
+.wbtn{flex:0 0 auto;font-size:15px;font-weight:600;color:var(--accent);padding:8px 16px;border-radius:18px;background:var(--s2);white-space:nowrap}.wkadj .wbtn{background:var(--accent);color:#fff}
 .wtoday{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;padding:8px 12px;border-radius:12px;background:var(--s2);font-size:17px;font-weight:600;color:var(--t1)}
 .wtoday span{font-size:11px;font-weight:500;color:var(--t2)}
 .wtip{margin-top:16px;font-size:13px;color:var(--t2);min-height:18px}.wtip b{color:var(--t1);font-weight:600}.wtip span{color:var(--accent)}
@@ -346,18 +346,18 @@ details.bd .sub{margin-top:4px}
 .wbar i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--accent)}
 .wbar i.up{left:50%}.wbar i.dn{right:50%}.wbar i.warn{background:var(--warn)}
 .kc.warn{color:var(--warn)}.kc.accent{color:var(--accent)}
-.vbars{display:flex;gap:6px;margin-top:20px;align-items:flex-end}
+.vbars{display:flex;gap:8px;margin-top:24px;align-items:flex-end}
 .vb{flex:1;min-width:0;text-align:center}.vb .vz{height:80px;display:flex;align-items:flex-end;justify-content:center}
 .vb .vz i{display:block;width:60%;max-width:28px;border-radius:4px 4px 0 0;background:var(--accent)}
 .vb.fut{opacity:.35}.vb .vl{font-size:11px;color:var(--t2);margin-top:4px;white-space:nowrap;overflow:hidden}
-.wkavg .v small{font-size:13px;font-weight:500;color:var(--t2);margin-left:2px}
+.wkavg .v small{font-size:13px;font-weight:500;color:var(--t2);margin-left:4px}
 .vrow{gap:12px}.vrow .vp{flex:0 0 48px;font-size:15px}
 .vtrack{flex:1;height:8px;border-radius:4px;background:var(--s2);overflow:hidden}.vtrack i{display:block;height:100%;border-radius:4px;background:var(--accent)}
 .vrow .kc{flex:0 0 auto;min-width:96px;text-align:right}.vrow .kc em{display:block;font-style:normal;font-size:11px;color:var(--t3)}
 .prban{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:12px;border-radius:12px;background:var(--s2);text-align:left;font-size:15px;color:var(--t1);line-height:1.4}
 .prban svg{width:16px;height:16px;color:var(--t3)}
 .svbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:12px}
-.svbtn .t{font-size:17px;font-weight:600}.svbtn .s{font-size:13px;color:var(--t2);margin-top:2px}.svbtn>svg{width:16px;height:16px;color:var(--t3)}
+.svbtn .t{font-size:17px;font-weight:600}.svbtn .s{font-size:13px;color:var(--t2);margin-top:4px}.svbtn>svg{width:16px;height:16px;color:var(--t3)}
 .svic{flex:0 0 40px;height:40px;border-radius:12px;background:var(--a15);display:grid;place-items:center;color:var(--accent)}.svic svg{width:20px;height:20px}
 .svmsg{margin-top:12px;padding:12px;border-radius:12px;background:var(--s1);font-size:15px;line-height:1.5;color:var(--t1)}
 .svmsg.warnbox{box-shadow:inset 0 0 0 1px var(--warn)}
@@ -365,13 +365,13 @@ details.bd .sub{margin-top:4px}
 .svplan .card-top .t{font-size:17px;font-weight:600}
 
 .svit{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:.5px solid var(--sep)}
-.svit .n{font-size:15px;font-weight:600}.svit .s{font-size:13px;color:var(--t2);margin-top:2px}.svit .kc{font-size:15px;color:var(--t1)}
+.svit .n{font-size:15px;font-weight:600}.svit .s{font-size:13px;color:var(--t2);margin-top:4px}.svit .kc{font-size:15px;color:var(--t1)}
 .svsum{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--t2)}.svsum b{font-size:17px;color:var(--t1)}
 .svdiff{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px;padding:8px;border-radius:12px;background:var(--s2);text-align:center}
 .svdiff span{display:block;font-size:11px;color:var(--t2)}.svdiff b{font-size:15px;font-weight:600}.svdiff b.warn{color:var(--warn)}.svdiff b.accent{color:var(--accent)}
 .svtr{margin-top:8px;font-size:13px;color:var(--t1);line-height:1.45}
 .svgo{margin-top:12px;font-size:13px;font-weight:600}
-.bal3 .v small{font-size:13px;font-weight:500;color:var(--t2);margin-left:1px}
+.bal3 .v small{font-size:13px;font-weight:500;color:var(--t2);margin-left:4px}
 .legend3{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin-top:12px}
 .legend3 div{font-size:11px;color:var(--t2);line-height:1.35}
 .legend3 span{display:block}
@@ -403,7 +403,7 @@ details.bd .sub{margin-top:4px}
 .rest{margin-top:16px;padding-top:16px;border-top:.5px solid var(--sep)}
 .restbtns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
 .restbtns button{height:44px;border-radius:12px;background:var(--s2);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.restbtns button small{font-size:11px;font-weight:500;color:var(--t2);margin-left:1px}
+.restbtns button small{font-size:11px;font-weight:500;color:var(--t2);margin-left:4px}
 .restbtns button.on{background:var(--accent);color:#fff}.restbtns button.on small{color:rgba(255,255,255,.8)}
 .rt{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;pointer-events:none;z-index:65;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:99px;background:var(--toast);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 8px 24px rgba(0,0,0,.2);transition:.25s}
 body.rt-on .rt{opacity:1;transform:translate(-50%,0);pointer-events:auto}
@@ -1919,12 +1919,12 @@ function drawChart(ex) {
   const lastP = pts[pts.length - 1];
   el.innerHTML = `<div class="card-top"><span class="lbl">推定1RM</span><span class="num" style="font-weight:600">${lastP.v}kg</span></div>
   <svg viewBox="0 0 ${W} ${H}" style="margin-top:8px">
-    ${[lo + (hi - lo) * .15, hi - (hi - lo) * .15].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--sep)" stroke-width=".5"/><text x="${W - R + 6}" y="${y(v) + 4}" style="fill:var(--t2)" font-size="10">${Math.round(v)}</text>`).join('')}
-    ${goal ? `<line x1="${L}" x2="${W - R}" y1="${y(goal)}" y2="${y(goal)}" style="stroke:var(--t3)" stroke-dasharray="3 4"/><text x="${W - R + 6}" y="${y(goal) + 4}" style="fill:var(--t2)" font-size="10">目標</text>` : ''}
+    ${[lo + (hi - lo) * .15, hi - (hi - lo) * .15].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--sep)" stroke-width=".5"/><text x="${W - R + 6}" y="${y(v) + 4}" style="fill:var(--t2)" font-size="11">${Math.round(v)}</text>`).join('')}
+    ${goal ? `<line x1="${L}" x2="${W - R}" y1="${y(goal)}" y2="${y(goal)}" style="stroke:var(--t3)" stroke-dasharray="3 4"/><text x="${W - R + 6}" y="${y(goal) + 4}" style="fill:var(--t2)" font-size="11">目標</text>` : ''}
     <polyline points="${line}" fill="none" style="stroke:var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="${x(pts.length - 1)}" cy="${y(lastP.v)}" r="4" style="fill:var(--accent)"/>
-    <text x="${L}" y="${H - 4}" style="fill:var(--t2)" font-size="10">${fmtD(pts[0].d)}</text>
-    <text x="${W - R}" y="${H - 4}" style="fill:var(--t2)" font-size="10" text-anchor="end">${fmtD(lastP.d)}</text>
+    <text x="${L}" y="${H - 4}" style="fill:var(--t2)" font-size="11">${fmtD(pts[0].d)}</text>
+    <text x="${W - R}" y="${H - 4}" style="fill:var(--t2)" font-size="11" text-anchor="end">${fmtD(lastP.d)}</text>
   </svg>`;
 }
 
@@ -1973,7 +1973,7 @@ function weightCard() {
   return `<div class="card wcard"><button class="grow wmain" data-act="goWeight">
       <div class="lbl">体重 · 7日平均</div>
       <div class="wv num">${(s.cur ?? s.last.kg).toFixed(1)}<small>kg</small>${s.diff != null ? `<span class="wd ${j.c}">${kgS(s.diff)}kg</span>` : ''}</div>
-      <div class="sub" style="margin:2px 0 0">${s.diff != null ? `先週より · ${j.t}` : '1週間続けると先週との差が出ます'}</div></button>
+      <div class="sub" style="margin:4px 0 0">${s.diff != null ? `先週より · ${j.t}` : '1週間続けると先週との差が出ます'}</div></button>
     ${tw == null ? `<button class="wbtn" data-act="weigh">記録</button>` : `<button class="wtoday num" data-act="weigh"><span>今日</span>${tw.toFixed(1)}</button>`}</div>`;
 }
 function weighSheet(date) {
@@ -2049,14 +2049,14 @@ function drawWeightChart() {
   const gl = [lo + pd, (lo + hi) / 2, hi - pd];
   const md = k => { const d = parseKey(k); return `${d.getMonth() + 1}/${d.getDate()}`; };
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" id="wsvg" style="margin-top:4px;touch-action:pan-y">
-    ${gl.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--sep)" stroke-width=".5"/><text x="${W - R + 6}" y="${y(v) + 4}" style="fill:var(--t2)" font-size="10">${v.toFixed(1)}</text>`).join('')}
+    ${gl.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--sep)" stroke-width=".5"/><text x="${W - R + 6}" y="${y(v) + 4}" style="fill:var(--t2)" font-size="11">${v.toFixed(1)}</text>`).join('')}
     ${tgt ? `<line x1="${x(tgt[0].i)}" y1="${y(tgt[0].v)}" x2="${x(tgt[1].i)}" y2="${y(tgt[1].v)}" style="stroke:var(--t3)" stroke-width="1.5" stroke-dasharray="4 4"/>` : ''}
     ${pts.map(w => `<circle cx="${x(diffDays(start, w.date)).toFixed(1)}" cy="${y(w.kg).toFixed(1)}" r="2.5" style="fill:var(--t3)"/>`).join('')}
     ${avg.length > 1 ? `<polyline points="${avg.map(p => `${x(p.i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ')}" fill="none" style="stroke:var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
     <line id="wguide" y1="${T}" y2="${H - B}" style="stroke:var(--t2);display:none" stroke-width="1"/>
     <circle id="wdot" r="5" style="fill:var(--accent);stroke:var(--s1);display:none" stroke-width="2"/>
-    <text x="${L}" y="${H - 4}" style="fill:var(--t2)" font-size="10">${md(start)}</text>
-    <text x="${W - R}" y="${H - 4}" style="fill:var(--t2)" font-size="10" text-anchor="end">${md(td)}</text>
+    <text x="${L}" y="${H - 4}" style="fill:var(--t2)" font-size="11">${md(start)}</text>
+    <text x="${W - R}" y="${H - 4}" style="fill:var(--t2)" font-size="11" text-anchor="end">${md(td)}</text>
   </svg>`;
   const svg = $('#wsvg'), tip = $('#wtip'), show = p => {
     const g = $('#wguide'), dt = $('#wdot'), kg = wOn(p.k);
@@ -2250,7 +2250,9 @@ const PAL_LIGHT = { w: '#111114', dim: 'rgba(17,17,20,0.5)', faint: 'rgba(17,17,
 let C = PAL_DARK;
 const solidBg = () => sh.style === 'black' || sh.style === 'white';
 const M = 80;
+/* シェア画像の文字組：文字サイズはこの6段だけ、余白・位置は8の倍数（1080px幅） */
 const IMG = { cap: 22, body: 32, sub: 40, title: 56, display: 96, hero: 240 };
+const IMG_STEPS = [240, 96, 56, 40, 32, 22];
 const fmtK = n => Math.round(n).toLocaleString();
 const sh = { kind: 'train', arg: null, style: 'black', ratio: 'post', photo: null, blob: null, name: '' };
 const dot2 = k => { const d = parseKey(k); return `${pad(d.getMonth() + 1)}.${pad(d.getDate())}`; };
@@ -2263,10 +2265,10 @@ function T(x, s, px, py, size, o = {}) {
   const str = o.max ? fit(x, s, o.max) : String(s); x.fillText(str, px, py);
   const w = x.measureText(str).width; if ('letterSpacing' in x) x.letterSpacing = '0px'; return w;
 }
-function fitSize(x, s, size, maxW, w = 700, min = 40) {   // 幅に収まるまで段階的に縮める
-  let z = size; x.font = `${w} ${z}px ${DISP}`;
-  while (z > min && x.measureText(s).width > maxW) { z -= 8; x.font = `${w} ${z}px ${DISP}`; }
-  return z;
+function fitSize(x, s, size, maxW, w = 700, min = 40) {   // 幅に収まるまで、文字サイズの段（IMG）を1段ずつ下げる
+  const steps = IMG_STEPS.filter(z => z <= size && z >= min);
+  for (const z of steps) { x.font = `${w} ${z}px ${DISP}`; if (x.measureText(s).width <= maxW) return z; }
+  return steps[steps.length - 1] || size;
 }
 const RULE_H = 2;                                    // 画像内の線はすべて同じ太さ・同じ色
 const rule = (x, W, y) => { x.fillStyle = C.faint; x.fillRect(M, y, W - M * 2, RULE_H); };
@@ -2285,9 +2287,9 @@ function stats(x, W, items, y) {                       // 3列グリッド
   const cw = (W - M * 2) / items.length;
   items.forEach((it, i) => {
     const cx = M + i * cw;
-    T(x, it.l, cx, y - 56, IMG.cap - 2, { w: 700, ls: 4, c: C.dim });
+    T(x, it.l, cx, y - 56, IMG.cap, { w: 700, ls: 4, c: C.dim });
     const w = T(x, it.v, cx, y, IMG.sub, { w: 700, c: it.c || C.w, max: cw - 24 });
-    if (it.u) T(x, it.u, cx + w + 8, y, IMG.cap - 2, { w: 700, ls: 2, c: C.dim });
+    if (it.u) T(x, it.u, cx + w + 8, y, IMG.cap, { w: 700, ls: 2, c: C.dim });
   });
 }
 function paintBg(x, W, H) {
@@ -2309,23 +2311,24 @@ function chrome(x, W) {
 const Y_STATS = H => H - 136;          // 下段の数値のベースライン（8の倍数）
 const PART_EN = { '胸': 'CHEST', '背中': 'BACK', '肩': 'SHOULDERS', '腕': 'ARMS', '脚': 'LEGS', '腹': 'ABS', '有酸素': 'CARDIO', 'その他': 'OTHER' };
 
-/* 種目ブロック：種目名 28px ＋ セット行 40px（数値）/24px（単位）で固定。行が増えたら画像を縦に伸ばす */
-const SET_LH = 56, NAME_B = 44, BLOCK_PAD = 24;
+/* 種目ブロック：種目名 32px ＋ セット行 40px（数値）/22px（単位）で固定。行が増えたら画像を縦に伸ばす */
+const SET_LH = 56, NAME_B = 48, BLOCK_PAD = 24;
 const COLX = { w: M + 112, r: M + 328, s: M + 520 };           // 各列の数値の右端（数字の桁がそろう）
 const blockH = r => NAME_B + r.lines.length * SET_LH + BLOCK_PAD;
-/* 見出し（部位）：1行で入れば96px、入らなければ72pxで「·」区切りのまま折り返す */
+/* 見出し（部位）：1行で入れば96px、入らなければ56pxで「·」区切りのまま折り返す */
 function titleSpec(x, rows, maxW) {
   const words = [...new Set(rows.map(r => r.part))].map(p => PART_EN[p] || p);
   if (!words.length) return { z: IMG.display, lines: ['REST DAY'] };
   const one = words.join(' · ');
   if ('letterSpacing' in x) x.letterSpacing = '0px';
   x.font = `800 ${IMG.display}px ${DISP}`; if (x.measureText(one).width <= maxW) return { z: IMG.display, lines: [one] };
-  const z = 72; x.font = `800 ${z}px ${DISP}`;
+  const z = IMG.title; x.font = `800 ${z}px ${DISP}`;
   const lines = []; let curL = '';
   words.forEach(w => { const t = curL ? curL + ' · ' + w : w; if (curL && x.measureText(t).width > maxW) { lines.push(curL + ' ·'); curL = w; } else curL = t; });
   lines.push(curL); return { z, lines };
 }
-const titleH = t => t.z * .74 + (t.lines.length - 1) * Math.round(t.z * 1.05);
+const titleLH = z => z + 8;                         // 見出しの行送り（8の倍数）
+const titleH = t => t.z * .74 + (t.lines.length - 1) * titleLH(t.z);
 function trainNeedH(W) {                               // 全部を入れるのに必要な高さ
   const { rows } = trainRows(sh.date);
   const t = titleSpec(document.createElement('canvas').getContext('2d'), rows, W - M * 2);
@@ -2363,12 +2366,12 @@ function TN(x, str, right, y, size, o = {}) {
   return right - px;
 }
 /* 塗りの角丸ラベル（記録更新の印）。right を右端に置き、幅を返す */
-function pill(x, s, right, y, size = 20) {
+function pill(x, s, right, y, size = IMG.cap) {      // 高さ40・左右の余白16
   x.font = `700 ${size}px ${DISP}`; if ('letterSpacing' in x) x.letterSpacing = '2px';
-  const tw = x.measureText(s).width, ph = size + 16, pw = tw + 28, lx = right - pw, ty = y - size * .86 - 8, r = ph / 2;
+  const tw = x.measureText(s).width, ph = 40, pw = tw + 32, lx = right - pw, ty = y - 28, r = ph / 2;
   x.beginPath(); x.moveTo(lx + r, ty); x.lineTo(lx + pw - r, ty); x.arc(lx + pw - r, ty + r, r, -Math.PI / 2, Math.PI / 2); x.lineTo(lx + r, ty + ph); x.arc(lx + r, ty + r, r, Math.PI / 2, Math.PI * 1.5); x.closePath();
   x.fillStyle = C.acc; x.fill();
-  x.fillStyle = '#ffffff'; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillText(s, lx + 14, y);
+  x.fillStyle = '#ffffff'; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillText(s, lx + 16, y);
   if ('letterSpacing' in x) x.letterSpacing = '0px';
   return pw;
 }
@@ -2376,27 +2379,27 @@ function pill(x, s, right, y, size = 20) {
 function drawE1(x, r, y, W) {
   if (!r.e1) return 0;
   const v = r1(r.e1), right = W - M;
-  const wu = T(x, 'kg', right, y, 24, { w: 600, c: C.dim, a: 'right' });
-  const wv = T(x, fmtN(v), right - wu - 6, y, 32, { w: 700, c: r.pr ? C.acc : C.w, a: 'right' });
-  const wl = T(x, 'RM', right - wu - wv - 12, y, 22, { w: 700, ls: 2, c: C.dim, a: 'right' });
-  let used = wu + wv + wl + 18;
-  if (r.pr) used += 16 + pill(x, `PR +${fmtN(r1(r.e1 - r.prevE1))}kg`, right - used - 16, y, 20);
+  const wu = T(x, 'kg', right, y, IMG.cap, { w: 600, c: C.dim, a: 'right' });
+  const wv = T(x, fmtN(v), right - wu - 8, y, IMG.body, { w: 700, c: r.pr ? C.acc : C.w, a: 'right' });
+  const wl = T(x, 'RM', right - wu - wv - 16, y, IMG.cap, { w: 700, ls: 2, c: C.dim, a: 'right' });
+  let used = wu + wv + wl + 24;
+  if (r.pr) used += 16 + pill(x, `PR +${fmtN(r1(r.e1 - r.prevE1))}kg`, right - used - 16, y);
   return used;
 }
 function drawSetLine(x, ln, y, rec) {
-  const U = { w: 600, c: C.dim }, N = { w: 700, a: 'right' };
+  const U = { w: 600, c: C.dim };
   if (ln.min != null) {
-    TN(x, String(ln.min), COLX.w, y, IMG.sub); T(x, '分', COLX.w + 8, y, 24, U);
-    T(x, ln.lvl, COLX.w + 96, y, 28, { w: 600, c: C.dim });
+    TN(x, String(ln.min), COLX.w, y, IMG.sub); T(x, '分', COLX.w + 8, y, IMG.cap, U);
+    T(x, ln.lvl, COLX.w + 96, y, IMG.body, { w: 600, c: C.dim });
     return;
   }
   const up = rec && rec.prevW > 0 && +ln.w > rec.prevW;             // これまでで一番重い重量
-  TN(x, fmtN(+ln.w), COLX.w, y, IMG.sub, up ? { c: C.acc } : {}); T(x, 'kg', COLX.w + 8, y, 24, up ? { w: 600, c: C.acc } : U);
-  T(x, '×', COLX.w + 76, y, 28, { w: 500, c: C.dim });
-  TN(x, String(ln.r), COLX.r, y, IMG.sub); T(x, '回', COLX.r + 8, y, 24, U);
-  T(x, '×', COLX.r + 60, y, 28, { w: 500, c: C.dim });
-  TN(x, String(ln.sets), COLX.s, y, IMG.sub); T(x, 'セット', COLX.s + 8, y, 24, U);
-  if (up) pill(x, `WEIGHT PR +${fmtN(r1(+ln.w - rec.prevW))}kg`, 1080 - M, y - 4, 20);
+  TN(x, fmtN(+ln.w), COLX.w, y, IMG.sub, up ? { c: C.acc } : {}); T(x, 'kg', COLX.w + 8, y, IMG.cap, up ? { w: 600, c: C.acc } : U);
+  T(x, '×', COLX.w + 80, y, IMG.cap, { w: 500, c: C.dim });
+  TN(x, String(ln.r), COLX.r, y, IMG.sub); T(x, '回', COLX.r + 8, y, IMG.cap, U);
+  T(x, '×', COLX.r + 64, y, IMG.cap, { w: 500, c: C.dim });
+  TN(x, String(ln.sets), COLX.s, y, IMG.sub); T(x, 'セット', COLX.s + 8, y, IMG.cap, U);
+  if (up) pill(x, `WEIGHT PR +${fmtN(r1(+ln.w - rec.prevW))}kg`, 1080 - M, y - 8);
 }
 function sceneTrain(x, W, H) {
   const d = sh.date || today(), isToday = d === today();
@@ -2408,11 +2411,11 @@ function sceneTrain(x, W, H) {
   rows.forEach((r, i) => {
     if (i) rule(x, W, y0);
     const eW = planned ? 0 : drawE1(x, r, y0 + NAME_B, W);
-    T(x, r.n, M, y0 + NAME_B, 28, { w: 600, c: C.dim, max: CW - (eW ? eW + 24 : 0) });
+    T(x, r.n, M, y0 + NAME_B, IMG.body, { w: 600, c: C.dim, max: CW - (eW ? eW + 24 : 0) });
     r.lines.forEach((ln, k) => drawSetLine(x, ln, y0 + NAME_B + (k + 1) * SET_LH, planned ? null : r));
     y0 += blockH(r);
   });
-  const ts = titleSpec(x, rows, CW), lh = Math.round(ts.z * 1.05);
+  const ts = titleSpec(x, rows, CW), lh = titleLH(ts.z);
   const tY = top - 56;                                           // 見出しと種目名の間を広めに
   ts.lines.forEach((ln, i) => T(x, ln, M - 4, tY - (ts.lines.length - 1 - i) * lh, ts.z, { w: 800 }));
   const lY = tY - titleH(ts) - 48; label(x, (planned ? "TODAY'S PLAN" : isToday ? "TODAY'S SESSION" : 'SESSION') + (!planned && rows.some(r => r.pr || r.lines.some(ln => r.prevW > 0 && +ln.w > r.prevW)) ? ' · NEW RECORD' : ''), lY);
@@ -2433,7 +2436,7 @@ function scenePlan(x, W, H, P) {
   const wk = []; for (let i = 1; i <= P.weeks; i++) { const ss = P.sessions.filter(s => s.week === i); if (ss.length) wk.push({ max: ss.some(s => s.max), done: ss.every(s => s.done) }); }
   const gap = wk.length > 30 ? 4 : 8, tw = (W - M * 2 - gap * (wk.length - 1)) / wk.length;
   wk.forEach((v, i) => { x.fillStyle = v.max ? C.acc : v.done ? C.w : C.faint; x.fillRect(M + i * (tw + gap), y - 72, tw, 40); });
-  const top = hero(x, fmtN(P.target), 'KG', y - 128, IMG.hero + 40);
+  const top = hero(x, fmtN(P.target), 'KG', y - 128, IMG.hero);
   T(x, P.ex, M, top - 40, IMG.sub, { w: 700, max: W - M * 2 });
   label(x, 'ROAD TO NEW MAX', top - 112); return top - 144;
 }
@@ -2441,7 +2444,7 @@ function scenePR(x, W, H, pr) {
   const yB = Y_STATS(H), real = pr.r <= 1;
   stats(x, W, [{ l: real ? 'LIFT' : 'SET', v: real ? `${fmtN(pr.w)}` : `${fmtN(pr.w)}×${pr.r}`, u: real ? 'KG' : '' }, { l: 'GAIN', v: pr.prev ? `+${r1(pr.e1 - pr.prev)}` : '—', u: pr.prev ? 'KG' : '', c: C.acc }, { l: 'DATE', v: dot2(pr.date || today()) }], yB);
   const y = yB - 104; rule(x, W, y);
-  const top = hero(x, fmtN(real ? pr.w : pr.e1), 'KG', y - 56, IMG.hero + 80, real ? '1RM' : 'EST. 1RM');
+  const top = hero(x, fmtN(real ? pr.w : pr.e1), 'KG', y - 56, IMG.hero, real ? '1RM' : 'EST. 1RM');
   T(x, pr.ex, M, top - 40, IMG.sub, { w: 700, max: W - M * 2 });
   label(x, pr.goal ? `GOAL ACHIEVED · ${fmtN(pr.goal)}KG` : 'NEW PERSONAL RECORD', top - 112); return top - 144;
 }
@@ -2686,15 +2689,17 @@ function volStats(unit, off) {
   const { s, e } = volRange(unit, off), p = volRange(unit, off - 1);
   const logs = S.logs.filter(l => l.date >= s && l.date <= e), prevLogs = S.logs.filter(l => l.date >= p.s && l.date <= p.e);
   const total = logs.reduce((a, l) => a + volOf(l), 0), prev = prevLogs.reduce((a, l) => a + volOf(l), 0);
-  const parts = {}, exs = {};
+  const parts = {}, exs = {}, prevParts = {};
   logs.forEach(l => { const v = volOf(l), pt = partOf(l.ex); parts[pt] = (parts[pt] || 0) + v; exs[l.ex] = (exs[l.ex] || 0) + v; });
+  prevLogs.forEach(l => { const pt = partOf(l.ex); prevParts[pt] = (prevParts[pt] || 0) + volOf(l); });
   const partList = Object.entries(parts).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
   const exList = Object.entries(exs).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
   // 期間内の内訳：週なら日ごと、月なら週ごと
   const buckets = [];
   if (unit === 'week') for (let i = 0; i < 7; i++) { const k = addDays(s, i); buckets.push({ l: ['月', '火', '水', '木', '金', '土', '日'][i], v: logs.filter(x => x.date === k).reduce((a, x) => a + volOf(x), 0), fut: k > today() }); }
   else { let k = monday(s); while (k <= e) { const k2 = addDays(k, 6), d = parseKey(k < s ? s : k); buckets.push({ l: `${d.getMonth() + 1}/${d.getDate()}〜`, v: logs.filter(x => x.date >= k && x.date <= k2).reduce((a, x) => a + volOf(x), 0), fut: k > today() }); k = addDays(k, 7); } }
-  return { s, e, total, prev, partList, exList, buckets, days: new Set(logs.map(l => l.date)).size, sets: logs.reduce((a, l) => a + (+l.sets || 1), 0), chg: prev > 0 ? (total - prev) / prev : null };
+  const partChg = p => prevParts[p] > 0 ? (parts[p] - prevParts[p]) / prevParts[p] : null;   // 部位ごとの前の期間との差
+  return { s, e, total, prev, partList, exList, buckets, partChg, days: new Set(logs.map(l => l.date)).size, sets: logs.reduce((a, l) => a + (+l.sets || 1), 0), chg: prev > 0 ? (total - prev) / prev : null };
 }
 const volLabel = (v, unit) => { const d = parseKey(v.s), f = k => { const x = parseKey(k); return `${x.getMonth() + 1}/${x.getDate()}`; };
   return unit === 'week' ? `${f(v.s)} 〜 ${f(v.e)}` : `${d.getFullYear()}年${d.getMonth() + 1}月`; };
@@ -2708,16 +2713,16 @@ function renderVolume(kindSeg) {
       <div class="wknav" style="margin-top:0"><button class="icon-btn sm" data-act="volNav" data-v="-1" aria-label="前へ">${I.left}</button>
         <span class="num">${volLabel(v, volUnit)}${cur ? (volUnit === 'week' ? ' · 今週' : ' · 今月') : ''}</span>
         <button class="icon-btn sm flip" data-act="volNav" data-v="1" aria-label="次へ" ${cur ? 'disabled' : ''}>${I.left}</button></div>
-      <div class="card-top" style="margin-top:16px"><span class="lbl">総重量</span>${v.total > 0 ? `<button class="share-btn" data-act="share" data-v="volume">${I.share}シェア</button>` : ''}</div>
+      <div class="card-top" style="margin-top:16px"><span class="lbl">総重量</span>${v.total > 0 ? `<span style="display:flex;gap:12px">${volUnit === 'month' ? `<button class="share-btn" data-act="share" data-v="month">${I.share}月間ハイライト</button>` : ''}<button class="share-btn" data-act="share" data-v="volume">${I.share}シェア</button></span>` : ''}</div>
       <div class="hero" style="margin-top:4px">${fmtVol(v.total)}<small>kg</small></div>
       <div class="goalline">${v.chg == null ? (v.total ? `前の${un}の記録なし` : 'この期間の筋トレ記録はありません') : `前の${un}より <b class="${v.chg >= 0 ? 'accent' : ''}">${v.chg >= 0 ? '+' : '−'}${Math.abs(Math.round(v.chg * 100))}%</b>${cur ? '（途中）' : ''}`}</div>
       <div class="vbars">${v.buckets.map(b => `<div class="vb ${b.fut ? 'fut' : ''}"><div class="vz"><i style="height:${b.v ? Math.max(3, b.v / mxB * 80) : 0}px"></i></div><div class="vl">${b.l}</div></div>`).join('')}</div>
       <div class="wkavg num"><div><div class="lbl">トレ日数</div><div class="v">${v.days}<small>日</small></div></div><div><div class="lbl">セット</div><div class="v">${v.sets}</div></div><div><div class="lbl">1日平均</div><div class="v">${v.days ? fmtVol(v.total / v.days) : '—'}<small>kg</small></div></div></div>
     </div>
     ${v.partList.length ? `<div class="sec"><b>部位ごと</b></div><div class="group">${v.partList.map(([p, kg]) => `<div class="row vrow"><span class="vp">${esc(p)}</span>
-      <div class="vtrack"><i style="width:${kg / mxP * 100}%"></i></div><span class="kc num">${fmtVol(kg)} kg<em>${Math.round(kg / v.total * 100)}%</em></span></div>`).join('')}</div>` : ''}
+      <div class="vtrack"><i style="width:${kg / mxP * 100}%"></i></div><span class="kc num">${fmtVol(kg)} kg<em>${(pc => pc == null ? `${Math.round(kg / v.total * 100)}%` : `<b class="${pc >= 0 ? 'accent' : ''}">${pc >= 0 ? '+' : '−'}${Math.abs(Math.round(pc * 100))}%</b> · ${Math.round(kg / v.total * 100)}%`)(v.partChg(p))}</em></span></div>`).join('')}</div>` : ''}
     ${v.exList.length ? `<div class="sec"><b>種目ごと</b></div><div class="group">${v.exList.slice(0, 8).map(([ex, kg]) => `<div class="row"><span class="grow t">${esc(ex)}</span><span class="kc num">${fmtVol(kg)} kg</span></div>`).join('')}</div>` : ''}
-    <div class="sub" style="margin:8px 4px 0">総重量 ＝ 重量 × 回数 × セット数 の合計。自重の種目（0kg）は含みません。</div>`;
+    <div class="sub" style="margin:8px 4px 0">総重量 ＝ 重量 × 回数 × セット数 の合計。自重の種目（0kg）は含みません。部位ごとの％は前の${un}との比較です。</div>`;
 }
 
 /* シェア：総重量 */
@@ -2729,16 +2734,96 @@ function sceneVolume(x, W, H) {
   const parts = v.partList.slice(0, 6), mx = Math.max(1, ...parts.map(p => p[1])), RH = 72, CW = W - M * 2;
   let yy = y - 40 - (parts.length - 1) * RH;
   parts.forEach(([p, kg]) => {
-    T(x, PART_EN[p] || p, M, yy - 20, IMG.cap, { w: 700, ls: 4, c: C.dim });
-    TN(x, fmtVol(kg), W - M - 44, yy - 20, 28, { w: 700 }); T(x, 'kg', W - M, yy - 20, IMG.cap, { w: 600, c: C.dim, a: 'right' });
-    x.fillStyle = C.faint; x.fillRect(M, yy - 4, CW, 8);
-    x.fillStyle = C.acc; x.fillRect(M, yy - 4, Math.max(8, CW * kg / mx), 8);
+    const lw = T(x, PART_EN[p] || p, M, yy - 24, IMG.cap, { w: 700, ls: 4, c: C.dim }), pc = v.partChg(p);
+    T(x, pc == null ? 'NEW' : `${pc >= 0 ? '+' : '−'}${Math.abs(Math.round(pc * 100))}%`, M + lw + 16, yy - 24, IMG.cap, { w: 800, ls: 2, c: pc == null || pc >= 0 ? C.acc : C.dim });
+    TN(x, fmtVol(kg), W - M - 48, yy - 24, IMG.body, { w: 700 }); T(x, 'kg', W - M, yy - 24, IMG.cap, { w: 600, c: C.dim, a: 'right' });
+    x.fillStyle = C.faint; x.fillRect(M, yy - 8, CW, 8);
+    x.fillStyle = C.acc; x.fillRect(M, yy - 8, Math.max(8, CW * kg / mx), 8);
     yy += RH;
   });
   const topParts = y - 40 - (parts.length - 1) * RH - 64;
-  const hz = fitSize(x, fmtVol(v.total), IMG.hero - 40, W - M * 2 - 100, 800, 96);
-  const top = hero(x, fmtVol(v.total), 'KG', topParts - 48, hz, 'TOTAL VOLUME');
-  label(x, pl, top - 48); return top - 80;
+  const hz = fitSize(x, fmtVol(v.total), IMG.hero, W - M * 2, 800, IMG.display);
+  const top = hero(x, fmtVol(v.total), '', topParts - 48, hz);
+  T(x, 'TOTAL VOLUME · KG', M, top - 40, IMG.cap, { w: 700, ls: 4, c: C.dim });
+  label(x, pl, top - 96); return top - 128;
+}
+
+/* シェア：トレーニング（要点だけ）。各種目のベストセットを大きく、PRをラベルで。タイムラインの小さい表示でも読めるように */
+const SIMPLE_RH = 152, SIMPLE_MAX = 6;
+/* 必要な高さ：種目が多い日は画像を縦に伸ばす（8の倍数） */
+function simpleNeedH() { const n = Math.min(SIMPLE_MAX, trainRows(sh.date).rows.filter(r => r.part !== '有酸素').length); return 832 + Math.max(0, n - 1) * SIMPLE_RH; }
+function bestLine(r) { return r.lines.filter(l => l.w != null).sort((a, b) => b.w - a.w || b.r - a.r)[0] || null; }
+function sceneTrainSimple(x, W, H) {
+  const d = sh.date || today(), isToday = d === today();
+  const { rows: all, planned, sets } = trainRows(d), rows = all.filter(r => r.part !== '有酸素'), yB = Y_STATS(H), CW = W - M * 2;
+  const vol = S.logs.filter(l => l.date === d).reduce((a, l) => a + volOf(l), 0);
+  const prs = rows.filter(r => r.pr || r.lines.some(ln => r.prevW > 0 && +ln.w > r.prevW)).length;
+  stats(x, W, [{ l: 'VOLUME', v: fmtK(vol), u: 'KG' }, { l: 'SETS', v: String(sets) }, { l: 'NEW RECORD', v: String(prs), c: prs ? C.acc : C.w }], yB);
+  const ruleY = yB - 104; rule(x, W, ruleY);
+  const RH = SIMPLE_RH, show = rows.slice(0, rows.length > SIMPLE_MAX ? SIMPLE_MAX - 1 : SIMPLE_MAX);
+  let y = ruleY - 40 - (show.length - 1) * RH - (rows.length > show.length ? 56 : 0);
+  const top = y - 136;
+  show.forEach(r => {
+    const b = bestLine(r), wUp = b && r.prevW > 0 && +b.w > r.prevW;
+    let used = 0;
+    if (r.pr) used = pill(x, `PR +${fmtN(r1(r.e1 - r.prevE1))}kg`, W - M, y - 80) + 16;
+    else if (wUp) used = pill(x, `WEIGHT PR +${fmtN(r1(+b.w - r.prevW))}kg`, W - M, y - 80) + 16;
+    T(x, r.n, M, y - 80, IMG.body, { w: 600, c: C.dim, max: CW - used - 8 });
+    if (b) {
+      let px = M; const big = IMG.title;
+      px += T(x, fmtN(+b.w), px, y, big, { w: 800, c: r.pr || wUp ? C.acc : C.w }) + 8;
+      px += T(x, 'kg', px, y, IMG.cap, { w: 600, c: C.dim }) + 16;
+      px += T(x, '×', px, y, IMG.cap, { w: 500, c: C.dim }) + 16;
+      px += T(x, String(b.r), px, y, big, { w: 800 }) + 8;
+      T(x, '回', px, y, IMG.cap, { w: 600, c: C.dim });
+      const n = r.lines.reduce((a, l) => a + (+l.sets || 0), 0);
+      T(x, `${n} セット`, W - M, y, IMG.body, { w: 600, c: C.dim, a: 'right' });
+    }
+    y += RH;
+  });
+  if (rows.length > show.length) T(x, `ほか ${rows.length - show.length} 種目`, M, ruleY - 40, IMG.body, { w: 600, c: C.dim });
+  const ts = titleSpec(x, rows, CW), lh = titleLH(ts.z), tY = top - 40;
+  ts.lines.forEach((ln, i) => T(x, ln, M - 4, tY - (ts.lines.length - 1 - i) * lh, ts.z, { w: 800 }));
+  const lY = tY - titleH(ts) - 48; label(x, (planned ? "TODAY'S PLAN" : isToday ? "TODAY'S SESSION" : 'SESSION') + (prs ? ' · NEW RECORD' : ''), lY);
+  return lY - 32;
+}
+
+/* 月間ハイライト：総重量・PR更新の回数・体重の増減・一番伸びた種目 */
+function monthHighlight(off) {
+  const { s, e } = volRange('month', off), end = e < today() ? e : today(), v = volStats('month', off);
+  const e1 = l => l.e1 || e1rm(l.w, l.r);
+  let prCount = 0, best = null;
+  new Set(S.logs.map(l => l.ex)).forEach(ex => {
+    const ls = S.logs.filter(l => l.ex === ex), days = [...new Set(ls.map(l => l.date))].sort();
+    let run = Math.max(0, ...ls.filter(l => l.date < s).map(e1)), before = run;
+    days.filter(k => k >= s && k <= e).forEach(k => { const m = Math.max(...ls.filter(l => l.date === k).map(e1)); if (run > 0 && m > run + .05) prCount++; run = Math.max(run, m); });
+    if (before > 0 && run > before + .05 && (!best || run - before > best.gain)) best = { ex, from: before, to: run, gain: run - before };
+  });
+  const w0 = wAvg(s, addDays(s, 6)), w1 = wAvg(addDays(end, -6), end);
+  return { s, e, v, prCount, best, w0, w1, wd: w0 != null && w1 != null ? w1 - w0 : null };
+}
+function sceneMonth(x, W, H) {
+  const h = monthHighlight(sh.voff || 0), d = parseKey(h.s), yB = Y_STATS(H), v = h.v;
+  stats(x, W, [{ l: 'DAYS', v: String(v.days) }, { l: 'SETS', v: String(v.sets) }, { l: 'VS LAST', v: v.chg == null ? '—' : `${v.chg >= 0 ? '+' : '−'}${Math.abs(Math.round(v.chg * 100))}`, u: v.chg == null ? '' : '%', c: v.chg != null && v.chg >= 0 ? C.acc : C.w }], yB);
+  const ruleY = yB - 104; rule(x, W, ruleY);
+  const items = [
+    { l: 'TOTAL VOLUME', v: fmtVol(v.total), u: 'KG' },
+    { l: 'NEW RECORDS', v: String(h.prCount), u: h.prCount === 1 ? 'TIME' : 'TIMES', c: h.prCount ? C.acc : C.w },
+    { l: 'BODY WEIGHT', v: h.wd == null ? '—' : kgS(h.wd), u: h.wd == null ? '' : 'KG', sub: h.wd == null ? '' : `${h.w0.toFixed(1)} → ${h.w1.toFixed(1)} kg` },
+    { l: 'BEST LIFT', v: h.best ? `+${fmtN(r1(h.best.gain))}` : '—', u: h.best ? 'KG' : '', c: h.best ? C.acc : C.w, sub: h.best ? `${h.best.ex}  RM ${fmtN(r1(h.best.from))} → ${fmtN(r1(h.best.to))} kg` : '' }];
+  const RH = 152; let y = ruleY - 56 - (items.length - 1) * RH;
+  const top = y - 136;
+  items.forEach((it, i) => {
+    if (i) rule(x, W, y - 112);
+    T(x, it.l, M, y - 72, IMG.cap, { w: 700, ls: 4, c: C.dim });
+    const w = T(x, it.v, M, y, IMG.title, { w: 800, c: it.c || C.w });
+    if (it.u) T(x, it.u, M + w + 16, y, IMG.cap, { w: 700, ls: 3, c: C.dim });
+    if (it.sub) T(x, it.sub, W - M, y, IMG.body, { w: 600, c: C.dim, a: 'right', max: W - M * 2 - w - 128 });
+    y += RH;
+  });
+  T(x, 'HIGHLIGHTS', M - 4, top - 32, IMG.display, { w: 800 });
+  const lY = top - 32 - IMG.display * .74 - 48; label(x, `${MON_EN[d.getMonth()]} ${d.getFullYear()}`, lY);
+  return lY - 32;
 }
 
 /* シェア：体重 */
@@ -2761,7 +2846,7 @@ function sceneWeight(x, W, H) {
     x.strokeStyle = C.acc; x.lineWidth = 6; x.lineJoin = 'round'; x.lineCap = 'round'; x.beginPath();
     avg.forEach((a, i) => i ? x.lineTo(px(a.i), py(a.v)) : x.moveTo(px(a.i), py(a.v))); x.stroke();
     const la = avg[avg.length - 1]; x.beginPath(); x.arc(px(la.i), py(la.v), 10, 0, Math.PI * 2); x.fillStyle = C.acc; x.fill();
-    T(x, dot2(st), M, gy + 40, IMG.cap - 2, { w: 600, c: C.dim }); T(x, dot2(td), W - M, gy + 40, IMG.cap - 2, { w: 600, c: C.dim, a: 'right' });
+    T(x, dot2(st), M, gy + 40, IMG.cap, { w: 600, c: C.dim }); T(x, dot2(td), W - M, gy + 40, IMG.cap, { w: 600, c: C.dim, a: 'right' });
   }
   const top = hero(x, cur != null ? cur.toFixed(1) : '—', 'KG', gy - GH - 64, IMG.hero, '7-DAY AVG');
   label(x, `BODY WEIGHT · ${({ cut: 'CUT', maint: 'MAINTAIN', bulk: 'BULK' })[S.mode]}`, top - 48); return top - 80;
@@ -2770,13 +2855,13 @@ function sceneWeight(x, W, H) {
 function renderShot() {
   C = sh.style === 'white' ? PAL_LIGHT : PAL_DARK;
   const W = 1080, H0 = sh.ratio === 'story' ? 1920 : 1350;
-  const H = sh.kind === 'train' ? Math.max(H0, Math.ceil((trainNeedH(W) + (solidBg() ? 64 : 0)) / 8) * 8) : H0;
+  const H = sh.kind === 'train' && sh.tstyle === 'simple' ? Math.max(H0, simpleNeedH()) : sh.kind === 'train' ? Math.max(H0, Math.ceil((trainNeedH(W) + (solidBg() ? 64 : 0)) / 8) * 8) : H0;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
   paintBg(x, W, H);
   if (!solidBg()) { x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 16; }
   chrome(x, W);
-  const scene = xx => sh.kind === 'train' ? sceneTrain(xx, W, H) : sh.kind === 'balance' ? sceneBalance(xx, W, H) : sh.kind === 'plan' ? scenePlan(xx, W, H, findPlan(sh.arg)) : sh.kind === 'weight' ? sceneWeight(xx, W, H) : sh.kind === 'volume' ? sceneVolume(xx, W, H) : scenePR(xx, W, H, sh.arg);
+  const scene = xx => sh.kind === 'train' ? (sh.tstyle === 'simple' ? sceneTrainSimple(xx, W, H) : sceneTrain(xx, W, H)) : sh.kind === 'month' ? sceneMonth(xx, W, H) : sh.kind === 'balance' ? sceneBalance(xx, W, H) : sh.kind === 'plan' ? scenePlan(xx, W, H, findPlan(sh.arg)) : sh.kind === 'weight' ? sceneWeight(xx, W, H) : sh.kind === 'volume' ? sceneVolume(xx, W, H) : scenePR(xx, W, H, sh.arg);
   if (solidBg()) {
     // 黒・白背景：内容ブロックをやや上寄りの中央へ（8pxに丸める）
     const probe = document.createElement('canvas').getContext('2d');
@@ -2802,6 +2887,8 @@ async function shareShow(kind, arg) {
   if (kind === 'plan' && !findPlan(arg)) return;
   sh.kind = kind; sh.arg = arg; sh.date = today();
   if (kind === 'volume') { sh.vunit = volUnit; sh.voff = volOff; }
+  if (kind === 'month') sh.voff = volUnit === 'month' ? Math.max(-1, volOff) : 0;
+  if (kind === 'train') sh.tstyle = sh.tstyle || 'simple';
   if (kind === 'weight') sh.wrange = sh.wrange || '1m';
   if (!sh.touched && (sh.style === 'black' || sh.style === 'white')) sh.style = isLight() ? 'white' : 'black';
   try { await Promise.race([document.fonts.load(`800 100px "Inter Tight"`), new Promise(r => setTimeout(r, 1200))]); } catch (e) {}
@@ -2811,6 +2898,8 @@ async function shareShow(kind, arg) {
     <div style="margin-top:8px">${seg('shratio', [['post', '投稿 4:5'], ['story', 'ストーリー 9:16']], sh.ratio)}</div>
     ${kind === 'train' || kind === 'balance' ? `<div class="group" style="margin-top:8px"><label class="row trow"><span class="grow">日付</span><input type="date" id="shd" value="${sh.date}" max="${today()}"></label></div>
       <div class="daychips">${[['0', '今日'], ['1', '昨日'], ['2', 'おととい']].map(([k, l]) => `<button data-act="shDay" data-v="${k}" class="${k === '0' ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}
+    ${kind === 'train' ? `<div style="margin-top:8px">${seg('shts', [['simple', '要点だけ'], ['detail', '全セット']], sh.tstyle)}</div>` : ''}
+    ${kind === 'month' ? `<div style="margin-top:8px">${seg('shmo', [['0', '今月'], ['-1', '先月']], String(sh.voff))}</div>` : ''}
     ${kind === 'volume' ? `<div style="margin-top:8px">${seg('shvu', [['week', '今週'], ['month', '今月'], ['lastm', '先月']], sh.voff === -1 ? 'lastm' : sh.vunit)}</div>` : ''}
     ${kind === 'weight' ? `<div style="margin-top:8px">${seg('shwr', [['1m', '1か月'], ['3m', '3か月'], ['all', '全期間']], sh.wrange)}</div>` : ''}
     <div id="shPR"></div>
@@ -2885,6 +2974,8 @@ document.addEventListener('click', e => {
     if (name === 'rkind') { recKind = v; renderLog(); }
     if (name === 'shstyle') { sh.style = v; sh.touched = true; if (v === 'photo' && !sh.photo) $('#photoIn').click(); renderShot(); }
     if (name === 'shratio') { sh.ratio = v; renderShot(); }
+    if (name === 'shts') { sh.tstyle = v; renderShot(); }
+    if (name === 'shmo') { sh.voff = +v; renderShot(); }
     if (name === 'fslot') { fs.slot = v; if (fs.item) updFood(); }
     if (name === 'cslot') $('#panel').dataset.slot = v;
     if (name === 'mslot') { const m = mealsToday().find(x => x.id === $('#panel').dataset.mid); if (m) { m.slot = v; save(); renderHome(); } }
