@@ -390,6 +390,12 @@ details.bd .sub{margin-top:4px}
 .svtr{margin-top:8px;font-size:13px;color:var(--t1);line-height:1.45}
 .svgo{margin-top:12px;font-size:13px;font-weight:600}
 .bal3 .v small{font-size:13px;font-weight:500;color:var(--t2);margin-left:4px}
+.wkbars{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:128px;padding-bottom:24px}
+.wkbars .wb{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:104px;background:var(--s2);border-radius:4px}
+.wkbars .wb i{display:block;width:100%;background:var(--t3);border-radius:4px}
+.wkbars .wb i.ok{background:var(--t1)}.wkbars .wb i.td{background:var(--accent)}
+.wkbars .wb span{position:absolute;bottom:-24px;font-size:11px;color:var(--t2)}
+.wkbars .gl{position:absolute;left:0;right:0;bottom:calc(24px + 104px * var(--g));border-top:1px dashed var(--t2);pointer-events:none}
 .goalrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .link.sm{font-size:13px;color:var(--t2);font-weight:500}
 .icon-btn.sm{background:transparent;color:var(--accent)}
@@ -1122,6 +1128,12 @@ function setGroups(ls) {                                       // 同じ重量×
 }
 const setsSummary = ls => { const g = setGroups(ls); if (g.length === 1) return fmtSet(g[0].w, g[0].r, g[0].sets);
   const ws = g.map(x => x.w); return `${g.reduce((a, x) => a + x.sets, 0)}セット · ${fmtN(Math.min(...ws))}〜${fmtN(Math.max(...ws))}kg`; };
+/* ----- 散歩：歩数 → 距離・消費。歩幅は身長×0.45、消費は安静時を除いた分（約0.5kcal/kg/km） ----- */
+const strideM = () => (S.body.h || 170) * 0.45 / 100;
+const walkCalc = steps => { const km = Math.round(steps * strideM() / 100) / 10; return { km, min: Math.round(steps / 100), kcal: Math.round(0.5 * S.body.bw * km) }; };
+const walkSteps = date => S.cardio.filter(c => c.walk && c.date === date).reduce((a, c) => a + c.steps, 0);
+const walkGoal = () => S.walkGoal || 8000;
+const cardioSub = c => c.walk ? `${c.steps.toLocaleString()}歩 · ${c.km}km` : `${LVL[c.lvl]} · ${c.min}分`;
 function burnOf(date) {
   const base = maintOf();
   const strength = S.logs.filter(l => l.date === date).reduce((a, l) => a + strengthKcal(l), 0);
@@ -1151,7 +1163,7 @@ S.solver = { src: 'all', ex: [], junk: false, ...(S.solver || {}) };
 S.dayDone = S.dayDone || {}; S.weightsPM = S.weightsPM || []; S.phases = S.phases || [];
 S.coach = { phaseId: null, day: 1, handled: null, log: [], ...(S.coach || {}) };
 if ((S.v || 0) < 9) {   // v9：運動の消費を安静時を除いた値に計算し直す
-  S.cardio.forEach(c => { const i = CARDIO.findIndex(x => x[0] === c.name); if (i >= 0) c.kcal = metKcal(CARDIO[i][1][c.lvl], c.min); });
+  S.cardio.forEach(c => { if (c.walk) { Object.assign(c, walkCalc(c.steps)); return; } const i = CARDIO.findIndex(x => x[0] === c.name); if (i >= 0) c.kcal = metKcal(CARDIO[i][1][c.lvl], c.min); });
   S.v = 9; save();
 }
 if ((S.v || 0) < 10) { if (S.eatBack == null) S.eatBack = .5; S.v = 10; save(); }   // v10：運動の食べ戻しは既定で半分
@@ -1354,22 +1366,43 @@ function exerciseGroup() {
   const byEx = {}; logs.forEach(l => (byEx[l.ex] = byEx[l.ex] || []).push(l));
   const prs = new Set(trainRows(td).rows.filter(r => r.pr).map(r => r.n));
   const rows = Object.entries(byEx).map(([ex, ls]) => `<div class="row"><div class="grow"><div class="t">${esc(ex)}${prs.has(ex) ? ' <span class="pill a">1RM更新</span>' : ''}</div><div class="s num">${setsSummary(ls)}</div></div></div>`).join('')
-    + cs.map(c => `<div class="row"><div class="grow"><div class="t">${esc(c.name)}</div><div class="s num">${LVL[c.lvl]} · ${c.min}分</div></div></div>`).join('');
+    + cs.map(c => `<div class="row"><div class="grow"><div class="t">${esc(c.name)}</div><div class="s num">${cardioSub(c)}</div></div></div>`).join('');
   const b = burnOf(td);
   return `<div class="group">${rows}
     <button class="row" data-act="goLog"><span class="plus sm">${I.plus}</span><span class="grow accent">記録する</span></button></div>`;
 }
 
 /* ----- 有酸素（記録タブ内） ----- */
-const cdo = { i: 0, lvl: 1 };
+const cdo = { i: -1, lvl: 1 };
 function updCardio() {
   if (!$('#cdc')) return;
-  $('#cdc').innerHTML = CARDIO.map((c, i) => `<button class="${i === cdo.i ? 'on' : ''}" data-act="cdPick" data-i="${i}">${c[0]}</button>`).join('');
+  $('#cdc').innerHTML = `<button class="${cdo.i === -1 ? 'on' : ''}" data-act="cdPick" data-i="-1">散歩</button>` + CARDIO.map((c, i) => `<button class="${i === cdo.i ? 'on' : ''}" data-act="cdPick" data-i="${i}">${c[0]}</button>`).join('');
+  const walk = cdo.i === -1;
+  $('#cdTime').classList.toggle('hidden', walk); $('#cdTimeRow').classList.toggle('hidden', walk); $('#cdSteps').classList.toggle('hidden', !walk);
+  if (walk) { const w = walkCalc(Math.max(0, num($('#csteps').value))); $('#cdesc').textContent = `約 ${w.km}km · ${w.min}分`; $('#ckc').innerHTML = `${w.kcal.toLocaleString()}<small>kcal</small>`; return; }
   const c = CARDIO[cdo.i], met = c[1][cdo.lvl];
   $('#cdesc').textContent = `${c[2][cdo.lvl]}（${met} METs）`;
   $('#ckc').innerHTML = `${metKcal(met, num($('#cmin').value)).toLocaleString()}<small>kcal</small>`;
 }
 
+/* 散歩：7日間の歩数（目標ラインつき） */
+function walkCard() {
+  if (!S.cardio.some(c => c.walk)) return '';
+  const td = today(), g = walkGoal(), days = Array.from({ length: 7 }, (_, i) => addDays(td, i - 6)), v = days.map(walkSteps);
+  const mx = Math.max(g, ...v) * 1.1, avg = Math.round(v.reduce((a, b) => a + b, 0) / 7), hit = v.filter(x => x >= g).length;
+  const km = Math.round(days.reduce((a, k) => a + S.cardio.filter(c => c.walk && c.date === k).reduce((b, c) => b + c.km, 0), 0) * 10) / 10;
+  const wd = '日月火水木金土';
+  return `<div class="sec"><b>散歩</b><button class="icon-btn sm" data-act="share" data-v="walk" aria-label="シェア">${I.share}</button></div>
+    <div class="card">
+      <div class="wkbars" style="--g:${(g / mx).toFixed(3)}">${v.map((x, i) => `<div class="wb"><i class="${x >= g ? 'ok' : ''} ${i === 6 ? 'td' : ''}" style="height:${Math.max(x ? 4 : 0, x / mx * 100)}%"></i><span>${wd[parseKey(days[i]).getDay()]}</span></div>`).join('')}<b class="gl"></b></div>
+      <div class="bal3">
+        <div><div class="lbl">1日平均</div><div class="v num">${avg.toLocaleString()}</div><div class="u">歩</div></div>
+        <div><div class="lbl">距離</div><div class="v num">${km}</div><div class="u">km</div></div>
+        <div><div class="lbl">目標達成</div><div class="v num">${hit}</div><div class="u">/ 7日</div></div>
+      </div>
+      <div class="srow" style="margin-top:16px;border-top:.5px solid var(--sep)"><span>1日の目標</span>${stepper('wgoal', g, 1000, '歩')}</div>
+    </div>`;
+}
 function trainCards() {
   const td = today();
   if (!S.plans.length) return '';
@@ -1848,20 +1881,23 @@ function renderLog() {
   const dateRow = `<label class="row"><span class="grow">日付</span><input type="date" id="ld" value="${today()}" style="background:transparent;color:var(--t2);font-size:17px;padding:4px 0;text-align:right"></label>`;
   if (recKind === 'cardio') {
     const last = S.cardio.slice(-1)[0];
-    if (last) { cdo.i = Math.max(0, CARDIO.findIndex(c => c[0] === last.name)); cdo.lvl = last.lvl; }
+    if (last) { cdo.i = last.walk ? -1 : Math.max(0, CARDIO.findIndex(c => c[0] === last.name)); cdo.lvl = last.lvl ?? 1; }
+    const lastWalk = S.cardio.filter(c => c.walk).slice(-1)[0], lastMin = S.cardio.filter(c => !c.walk).slice(-1)[0];
     const wk = S.cardio.filter(c => diffDays(c.date, today()) < 7);
     $('#tab-log').innerHTML = header('記録') + kindSeg + `
       <div class="group">${dateRow}</div>
       <div class="card" style="margin-top:12px">
         <div class="lbl">種目</div>
         <div class="chips wrap" id="cdc"></div>
-        <div class="lbl" style="margin-top:8px">強度</div>
-        <div style="margin-top:8px">${seg('clvl', LVL.map((l, i) => [i, l]), cdo.lvl)}</div>
+        <div id="cdTime"><div class="lbl" style="margin-top:8px">強度</div>
+        <div style="margin-top:8px">${seg('clvl', LVL.map((l, i) => [i, l]), cdo.lvl)}</div></div>
+        <div class="srow" id="cdTimeRow" style="margin-top:8px;border-top:.5px solid var(--sep)"><span>時間</span>${stepper('cmin', lastMin ? lastMin.min : 30, 5, '分')}</div>
+        <div class="srow hidden" id="cdSteps" style="margin-top:8px;border-top:.5px solid var(--sep)"><span>歩数</span>${stepper('csteps', lastWalk ? lastWalk.steps : 6000, 500, '歩')}</div>
         <div class="sub" id="cdesc" style="text-align:center"></div>
-        <div class="srow" style="margin-top:8px;border-top:.5px solid var(--sep)"><span>時間</span>${stepper('cmin', last ? last.min : 30, 5, '分')}</div>
         <div class="e1"><div class="lbl">消費カロリー</div><div class="hero" id="ckc"></div></div>
         <button class="btn" data-act="saveCardio">保存</button>
       </div>
+      ${walkCard()}
       <div class="sec"><b>直近7日</b></div>
       <div class="card"><div class="bal3" style="margin-top:0">
         <div><div class="lbl">回数</div><div class="v">${wk.length}</div><div class="u">回</div></div>
@@ -1869,7 +1905,8 @@ function renderLog() {
         <div><div class="lbl">消費</div><div class="v">${wk.reduce((a, c) => a + c.kcal, 0).toLocaleString()}</div><div class="u">kcal</div></div>
       </div></div>
       <div class="sec"><b>履歴</b></div><div id="hist"></div>`;
-    $('#cmin').addEventListener('input', updCardio); updCardio(); renderHist(); return;
+    if ($('#wgoal')) { let tm; $('#wgoal').addEventListener('input', e => { clearTimeout(tm); tm = setTimeout(() => { const v = Math.round(num(e.target.value) / 100) * 100; if (v >= 1000) { S.walkGoal = v; save(); const y = scrollY; renderLog(); scrollTo(0, y); } }, 500); }); }
+    $('#cmin').addEventListener('input', updCardio); $('#csteps').addEventListener('input', updCardio); updCardio(); renderHist(); return;
   }
   const ex = S.recEx, last = S.logs.filter(l => l.ex === ex).slice(-1)[0];
   $('#tab-log').innerHTML = header('記録') + kindSeg + `
@@ -1928,7 +1965,7 @@ function renderHist() {
   const pbIcon = I.share.replace('class="i"', 'class="i" style="width:12px;height:12px;vertical-align:-1px"');
   el.innerHTML = Object.entries(byDate).map(([d, ls]) => `<div class="lbl" style="margin:16px 4px 8px">${fmtD(d)}</div><div class="group">
     ${ls.map(l => l.k === 'c'
-      ? `<div class="row"><div class="grow"><div class="t">${esc(l.name)}</div><div class="s num">有酸素 · ${LVL[l.lvl]} · ${l.min}分 · ${l.kcal.toLocaleString()}kcal</div></div><button class="x" data-act="delCardio" data-id="${l.id}" aria-label="削除">${I.x}</button></div>`
+      ? `<div class="row"><div class="grow"><div class="t">${esc(l.name)}</div><div class="s num">${cardioSub(l)} · ${l.kcal.toLocaleString()}kcal</div></div><button class="x" data-act="delCardio" data-id="${l.id}" aria-label="削除">${I.x}</button></div>`
       : `<div class="row"><div class="grow"><div class="t">${histAll ? esc(l.ex) : `<span class="num">${fmtSet(l.w, l.r, l.sets)}</span>`}</div>
       <div class="s num">${histAll ? `${fmtSet(l.w, l.r, l.sets)} · ` : ''}推定1RM ${l.e1}kg</div></div>
       ${pb.has(l.id) ? `<button class="pill a" data-act="sharePB" data-id="${l.id}">PB ${pbIcon}</button>` : ''}<button class="x" data-act="delLog" data-id="${l.id}" aria-label="削除">${I.x}</button></div>`).join('')}
@@ -2124,7 +2161,7 @@ function renderCal() {
   const byEx = {}; selLogs.forEach(l => (byEx[l.ex] = byEx[l.ex] || []).push(l));
   const dayList = Object.entries(byEx).map(([ex, ls]) => `<div class="row"><span class="ck" style="width:24px;height:24px">${I.check}</span><div class="grow"><div class="t">${esc(ex)}</div><div class="s num">${setsSummary(ls)}</div></div><span class="pill">${partOf(ex)}</span></div>`).join('')
     + selPlan.map(({ P, s }) => `<div class="row"><span class="circ"></span><div class="grow"><div class="t">${esc(P.ex)}</div><div class="s num">予定 ${s.max ? 'MAX ' + fmtN(s.w) + 'kg' : fmtSet(s.w, s.r, s.sets)}</div></div><span class="pill">${esc(P.part || partOf(P.ex))}</span></div>`).join('')
-    + (cTrained[calSel] || []).map(c => `<div class="row"><span class="ck" style="width:24px;height:24px">${I.check}</span><div class="grow"><div class="t">${esc(c.name)}</div><div class="s num">${LVL[c.lvl]} · ${c.min}分 · ${c.kcal}kcal</div></div><span class="pill">有酸素</span></div>`).join('');
+    + (cTrained[calSel] || []).map(c => `<div class="row"><span class="ck" style="width:24px;height:24px">${I.check}</span><div class="grow"><div class="t">${esc(c.name)}</div><div class="s num">${cardioSub(c)} · ${c.kcal}kcal</div></div><span class="pill">有酸素</span></div>`).join('');
 
   $('#tab-cal').innerHTML = header('カレンダー') + `
     <div class="sec" style="margin-top:4px"><b>最後にやった日</b><span>タップで絞り込み</span></div>
@@ -2272,8 +2309,12 @@ function tutFinish(apply) {
 const DISP = '"Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif';
 const PAL_DARK = { w: '#ffffff', dim: 'rgba(255,255,255,0.6)', faint: 'rgba(255,255,255,0.2)', rule: 'rgba(255,255,255,0.12)', acc: '#0A84FF' };
 const PAL_LIGHT = { w: '#111114', dim: 'rgba(17,17,20,0.5)', faint: 'rgba(17,17,20,0.16)', rule: 'rgba(17,17,20,0.08)', acc: '#007AFF' };
+const PAL_BLUE = { bg: '#0B1220', w: '#EEF3FF', dim: 'rgba(220,230,255,0.62)', faint: 'rgba(220,230,255,0.2)', rule: 'rgba(220,230,255,0.12)', acc: '#7DB2FF' };
+const PAL_RED = { bg: '#160B0E', w: '#FFF1F2', dim: 'rgba(255,225,230,0.62)', faint: 'rgba(255,225,230,0.2)', rule: 'rgba(255,225,230,0.12)', acc: '#FF8A94' };
+const SH_PAL = { white: PAL_LIGHT, blue: PAL_BLUE, red: PAL_RED };
 let C = PAL_DARK;
-const solidBg = () => sh.style === 'black' || sh.style === 'white';
+const SOLID = ['black', 'white', 'blue', 'red'];
+const solidBg = () => SOLID.includes(sh.style);
 const M = 80;
 /* シェア画像の文字組：文字サイズはこの6段だけ、余白・位置は8の倍数（1080px幅） */
 const IMG = { cap: 22, body: 32, sub: 40, title: 56, display: 96, hero: 240 };
@@ -2320,6 +2361,7 @@ function stats(x, W, items, y) {                       // 3列グリッド
 function paintBg(x, W, H) {
   if (sh.style === 'black') { x.fillStyle = '#000'; x.fillRect(0, 0, W, H); return; }
   if (sh.style === 'white') { x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H); return; }
+  if (SH_PAL[sh.style] && SH_PAL[sh.style].bg) { x.fillStyle = SH_PAL[sh.style].bg; x.fillRect(0, 0, W, H); return; }
   if (sh.style === 'photo' && sh.photo) {
     const im = sh.photo, s = Math.max(W / im.width, H / im.height), iw = im.width * s, ih = im.height * s;
     x.drawImage(im, (W - iw) / 2, (H - ih) / 2, iw, ih);
@@ -2330,7 +2372,7 @@ function paintBg(x, W, H) {
 function chrome(x, W) {
   drawGlyph(x, M - 11, 81, 62, C.w);
   T(x, 'WORKOUT PLANNER', M + 60, 120, IMG.cap, { w: 700, ls: 7 });
-  const dd = (sh.kind === 'train' || sh.kind === 'balance') ? (sh.date || today()) : sh.kind === 'pr' && sh.arg && sh.arg.date ? sh.arg.date : today();
+  const dd = (sh.kind === 'train' || sh.kind === 'balance' || sh.kind === 'walk') ? (sh.date || today()) : sh.kind === 'pr' && sh.arg && sh.arg.date ? sh.arg.date : today();
   T(x, dot3(dd), W - M, 120, IMG.cap, { w: 500, ls: 3, c: C.dim, a: 'right' });
 }
 const Y_STATS = H => H - 136;          // 下段の数値のベースライン（8の倍数）
@@ -2370,7 +2412,7 @@ function trainRows(date = today()) {
     const prevW = before.length ? Math.max(...before.map(l => +l.w)) : 0;
     return { n: ex, part: partOf(ex), lines: setGroups(ls), e1, prevE1, prevW, pr: prevE1 > 0 && e1 > prevE1 + .05 };
   })
-    .concat(cs.map(v => ({ n: v.name, part: '有酸素', lines: [{ min: v.min, lvl: LVL[v.lvl] }] })));
+    .concat(cs.map(v => ({ n: v.name, part: '有酸素', lines: [{ min: v.min, lvl: v.walk ? `${v.steps.toLocaleString()}歩` : LVL[v.lvl] }] })));
   let planned = false;
   if (!rows.length && date >= today()) {
     rows = S.plans.flatMap(P => P.sessions.filter(s => s.date === date).map(s => ({ n: P.ex, part: P.part || partOf(P.ex), lines: [{ w: s.w, r: s.r, sets: s.sets }] })));
@@ -2856,6 +2898,22 @@ function sceneMonth(x, W, H) {
 }
 
 /* シェア：体重 */
+function sceneWalk(x, W, H) {
+  const yB = Y_STATS(H), td = sh.date || today(), g = walkGoal();
+  const days = Array.from({ length: 7 }, (_, i) => addDays(td, i - 6)), v = days.map(walkSteps);
+  const ws = S.cardio.filter(c => c.walk && c.date === td), km = Math.round(ws.reduce((a, c) => a + c.km, 0) * 10) / 10, kc = ws.reduce((a, c) => a + c.kcal, 0);
+  stats(x, W, [{ l: 'DISTANCE', v: String(km), u: 'KM' }, { l: 'BURN', v: fmtK(kc), u: 'KCAL' }, { l: '7-DAY AVG', v: fmtK(v.reduce((a, b) => a + b, 0) / 7), u: 'STEPS' }], yB);
+  const y = yB - 104; rule(x, W, y);
+  const GH = 240, gy = y - 72, CW = W - M * 2, gap = 24, bw = (CW - gap * 6) / 7, mx = Math.max(g, ...v) * 1.1;
+  v.forEach((n, i) => { const h = n ? Math.max(8, n / mx * GH) : 0, bx = M + i * (bw + gap);
+    x.fillStyle = C.faint; x.fillRect(bx, gy - GH, bw, GH);
+    x.fillStyle = i === 6 ? C.acc : n >= g ? C.w : C.dim; if (h) x.fillRect(bx, gy - h, bw, h);
+    T(x, 'SMTWTFS'[parseKey(days[i]).getDay()], bx + bw / 2, gy + 40, IMG.cap, { w: 700, c: i === 6 ? C.w : C.dim, a: 'center' }); });
+  const ly = Math.round(gy - g / mx * GH); x.fillStyle = C.w; for (let px = M; px < W - M; px += 24) x.fillRect(px, ly - 1, 12, 2);
+  const str = fmtK(walkSteps(td)), z = fitSize(x, str, IMG.hero, CW, 800);
+  const top = hero(x, str, '', gy - GH - 72, z);
+  label(x, `STEPS · GOAL ${fmtK(g)}${walkSteps(td) >= g ? ' ✓' : ''}`, top - 48); return top - 80;
+}
 function sceneWeight(x, W, H) {
   const yB = Y_STATS(H), td = today(), s = wSummary(), all = wSorted();
   const avgAt = k => wAvg(addDays(k, -6), k);
@@ -2882,7 +2940,7 @@ function sceneWeight(x, W, H) {
 }
 
 function renderShot() {
-  C = sh.style === 'white' ? PAL_LIGHT : PAL_DARK;
+  C = SH_PAL[sh.style] || PAL_DARK;
   const W = 1080, H0 = sh.ratio === 'story' ? 1920 : 1350;
   const H = sh.kind === 'train' && sh.tstyle === 'simple' ? Math.max(H0, simpleNeedH()) : sh.kind === 'train' ? Math.max(H0, Math.ceil((trainNeedH(W) + (solidBg() ? 64 : 0)) / 8) * 8) : H0;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -2890,7 +2948,7 @@ function renderShot() {
   paintBg(x, W, H);
   if (!solidBg()) { x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 16; }
   chrome(x, W);
-  const scene = xx => sh.kind === 'train' ? (sh.tstyle === 'simple' ? sceneTrainSimple(xx, W, H) : sceneTrain(xx, W, H)) : sh.kind === 'month' ? sceneMonth(xx, W, H) : sh.kind === 'balance' ? sceneBalance(xx, W, H) : sh.kind === 'plan' ? scenePlan(xx, W, H, findPlan(sh.arg)) : sh.kind === 'weight' ? sceneWeight(xx, W, H) : sh.kind === 'volume' ? sceneVolume(xx, W, H) : scenePR(xx, W, H, sh.arg);
+  const scene = xx => sh.kind === 'train' ? (sh.tstyle === 'simple' ? sceneTrainSimple(xx, W, H) : sceneTrain(xx, W, H)) : sh.kind === 'month' ? sceneMonth(xx, W, H) : sh.kind === 'balance' ? sceneBalance(xx, W, H) : sh.kind === 'plan' ? scenePlan(xx, W, H, findPlan(sh.arg)) : sh.kind === 'weight' ? sceneWeight(xx, W, H) : sh.kind === 'walk' ? sceneWalk(xx, W, H) : sh.kind === 'volume' ? sceneVolume(xx, W, H) : scenePR(xx, W, H, sh.arg);
   if (solidBg()) {
     // 黒・白背景：内容ブロックをやや上寄りの中央へ（8pxに丸める）
     const probe = document.createElement('canvas').getContext('2d');
@@ -2919,13 +2977,13 @@ async function shareShow(kind, arg) {
   if (kind === 'month') sh.voff = volUnit === 'month' ? Math.max(-1, volOff) : 0;
   if (kind === 'train') sh.tstyle = sh.tstyle || 'simple';
   if (kind === 'weight') sh.wrange = sh.wrange || '1m';
-  if (!sh.touched && (sh.style === 'black' || sh.style === 'white')) sh.style = isLight() ? 'white' : 'black';
+  if (!sh.touched && SOLID.includes(sh.style)) { const th = document.documentElement.dataset.theme; sh.style = isLight() ? 'white' : th === 'blue' || th === 'red' ? th : 'black'; }
   try { await Promise.race([document.fonts.load(`800 100px "Inter Tight"`), new Promise(r => setTimeout(r, 1200))]); } catch (e) {}
   const canShare = !!(navigator.canShare && navigator.share);
   openSheet(`<div class="sh-h"><button data-act="close">閉じる</button><h3>画像でシェア</h3><span style="min-width:64px"></span></div>
-    ${seg('shstyle', [['photo', '写真'], ['white', 'ホワイト'], ['black', 'ブラック'], ['clear', '透過']], sh.style)}
+    ${seg('shstyle', [['white', '白'], ['black', '黒'], ['blue', '青'], ['red', '赤'], ['photo', '写真'], ['clear', '透過']], sh.style)}
     <div style="margin-top:8px">${seg('shratio', [['post', '投稿 4:5'], ['story', 'ストーリー 9:16']], sh.ratio)}</div>
-    ${kind === 'train' || kind === 'balance' ? `<div class="group" style="margin-top:8px"><label class="row trow"><span class="grow">日付</span><input type="date" id="shd" value="${sh.date}" max="${today()}"></label></div>
+    ${kind === 'train' || kind === 'balance' || kind === 'walk' ? `<div class="group" style="margin-top:8px"><label class="row trow"><span class="grow">日付</span><input type="date" id="shd" value="${sh.date}" max="${today()}"></label></div>
       <div class="daychips">${[['0', '今日'], ['1', '昨日'], ['2', 'おととい']].map(([k, l]) => `<button data-act="shDay" data-v="${k}" class="${k === '0' ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}
     ${kind === 'train' ? `<div style="margin-top:8px">${seg('shts', [['simple', '要点だけ'], ['detail', '全セット']], sh.tstyle)}</div>` : ''}
     ${kind === 'month' ? `<div style="margin-top:8px">${seg('shmo', [['0', '今月'], ['-1', '先月']], String(sh.voff))}</div>` : ''}
@@ -2980,6 +3038,8 @@ document.addEventListener('click', e => {
     let v = Math.max(0, r1(num(inp.value) + step)); if (['as', 'ls', 'fqty'].includes(inp.id)) v = Math.max(inp.id === 'fqty' ? Math.abs(step) : 1, v);
     if (inp.id === 'fwk') v = Math.min(52, Math.max(3, v));
     if (inp.id === 'cmin') v = Math.max(5, v);
+    if (inp.id === 'csteps') v = Math.max(500, v);
+    if (inp.id === 'wgoal') v = Math.max(1000, v);
     if (inp.id === 'rmMin') v = Math.max(30, v);
     inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); return;
   }
@@ -3145,8 +3205,15 @@ document.addEventListener('click', e => {
     case 'calcInfo': calcInfo(); break;
     case 'cdPick': cdo.i = +d.i; updCardio(); break;
     case 'saveCardio': {
+      const dt = ($('#ld') && $('#ld').value) || today();
+      if (cdo.i === -1) {
+        const steps = Math.round(num($('#csteps').value)); if (!(steps > 0)) { toast('歩数を入力してください'); break; }
+        const item = { id: uid(), date: dt, name: '散歩', walk: true, steps, lvl: 1, ...walkCalc(steps) };
+        S.cardio.push(item); save(); render();
+        toast(`散歩 ${steps.toLocaleString()}歩 −${item.kcal} kcal`, () => { S.cardio = S.cardio.filter(x => x.id !== item.id); save(); render(); }); break;
+      }
       const min = Math.round(num($('#cmin').value)); if (!(min > 0)) { toast('時間を入力してください'); break; }
-      const c = CARDIO[cdo.i], item = { id: uid(), date: today(), name: c[0], lvl: cdo.lvl, min, kcal: metKcal(c[1][cdo.lvl], min) };
+      const c = CARDIO[cdo.i], item = { id: uid(), date: dt, name: c[0], lvl: cdo.lvl, min, kcal: metKcal(c[1][cdo.lvl], min) };
       S.cardio.push(item); save(); closeSheet(); render();
       toast(`${c[0]} −${item.kcal} kcal`, () => { S.cardio = S.cardio.filter(x => x.id !== item.id); save(); render(); }); break;
     }
