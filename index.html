@@ -20,7 +20,7 @@
   --accent:#0A84FF;--warn:#FF9F0A;
   --seg-bg:rgba(118,118,128,.24);--seg-on:#636366;--seg-sh:none;--nav:rgba(18,18,18,.82);--nav-t:#8e8e93;
   --toast:rgba(58,58,60,.96);--on-t1:#000;--scrim:rgba(0,0,0,.55);--panel:#1c1c1e;--pc:#2c2c2e;--pstep:#3a3a3c;
-  --a15:rgba(10,132,255,.15);--w15:rgba(255,159,10,.15);color-scheme:dark;
+  --a15:rgba(10,132,255,.15);--w15:rgba(255,159,10,.15);--on-acc:#fff;color-scheme:dark;
 }
 /* ライトモード（iOSのシステムカラーに準拠） */
 :root[data-theme="light"]{
@@ -30,6 +30,24 @@
   --seg-bg:rgba(118,118,128,.12);--seg-on:#FFFFFF;--seg-sh:0 1px 3px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04);--nav:rgba(249,249,249,.9);--nav-t:#8e8e93;
   --toast:rgba(255,255,255,.97);--on-t1:#fff;--scrim:rgba(0,0,0,.3);--panel:#F2F2F7;--pc:#FFFFFF;--pstep:#EFEFF4;
   --a15:rgba(0,122,255,.1);--w15:rgba(255,149,0,.12);color-scheme:light;
+}
+:root[data-theme="blue"]{
+  /* ブルー：深いネイビーの地に、彩度を抑えた空色（暗い背景のまま目にやさしく） */
+  --bg:#0B1220;--s1:#141D2E;--s2:#1E293B;--s3:#2A3650;--sep:rgba(120,140,180,.28);
+  --t1:#EEF3FF;--t2:rgba(220,230,255,.62);--t3:rgba(220,230,255,.32);
+  --accent:#7DB2FF;--warn:#FFB454;
+  --seg-bg:rgba(120,140,180,.18);--seg-on:#33415C;--seg-sh:none;--nav:rgba(11,18,32,.86);--nav-t:#8A97B3;
+  --toast:rgba(42,54,80,.97);--on-t1:#0B1220;--scrim:rgba(0,0,0,.55);--panel:#141D2E;--pc:#1E293B;--pstep:#2A3650;
+  --a15:rgba(125,178,255,.16);--w15:rgba(255,180,84,.15);--on-acc:#0B1220;color-scheme:dark;
+}
+:root[data-theme="red"]{
+  /* レッド：深いワインの地に、やわらかいコーラルレッド。注意の色は赤と被らないよう黄色寄りに */
+  --bg:#160B0E;--s1:#231317;--s2:#2F1B20;--s3:#3D252B;--sep:rgba(180,120,130,.28);
+  --t1:#FFF1F2;--t2:rgba(255,225,230,.62);--t3:rgba(255,225,230,.32);
+  --accent:#FF8A94;--warn:#FFD166;
+  --seg-bg:rgba(180,120,130,.18);--seg-on:#4A2E35;--seg-sh:none;--nav:rgba(22,11,14,.86);--nav-t:#B3949A;
+  --toast:rgba(61,37,43,.97);--on-t1:#160B0E;--scrim:rgba(0,0,0,.55);--panel:#231317;--pc:#2F1B20;--pstep:#3D252B;
+  --a15:rgba(255,138,148,.16);--w15:rgba(255,209,102,.15);--on-acc:#2A0A10;color-scheme:dark;
 }
 :root[data-theme="light"] .card,:root[data-theme="light"] .group,:root[data-theme="light"] .pcard,:root[data-theme="light"] .tile{box-shadow:0 1px 2px rgba(0,0,0,.04)}
 :root[data-theme="light"] .toast{box-shadow:0 8px 24px rgba(0,0,0,.12)}
@@ -89,13 +107,13 @@ button.row:active,.row.tap:active{background:var(--s2)}
 .pfc .v small{font-size:13px;color:var(--t2);font-weight:500;margin-left:4px}
 .pfc .tg{font-size:13px;color:var(--t2);margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .kc{color:var(--t2);font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
-.plus{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.plus{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-acc);display:grid;place-items:center;flex:none}
 .plus svg{width:16px;height:16px;stroke-width:2.5}
 .plus.sm{width:24px;height:24px}.plus.sm svg{width:14px;height:14px}
 .x{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--t3);flex:none}
 .x svg{width:16px;height:16px}
 
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:14px;background:var(--accent);color:#fff;font-weight:600;font-size:17px;margin-top:16px;transition:transform .1s,opacity .1s}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:14px;background:var(--accent);color:var(--on-acc);font-weight:600;font-size:17px;margin-top:16px;transition:transform .1s,opacity .1s}
 .btn:active{transform:scale(.98);opacity:.85}
 .btn.ghost{background:var(--s1);color:var(--accent)}
 .btn.plain{background:none;color:var(--accent);height:44px;margin-top:8px}
@@ -109,7 +127,7 @@ button.row:active,.row.tap:active{background:var(--s2)}
 .pill.a{color:var(--accent);background:var(--a15)}
 .pill.w{color:var(--warn);background:var(--w15)}
 .done-line{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600;margin-top:8px}
-.ck{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;flex:none}
+.ck{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:var(--on-acc);flex:none}
 .ck svg{width:16px;height:16px;stroke-width:3}
 .empty{text-align:center;padding:24px 12px}
 .empty .muted{font-size:15px}
@@ -171,7 +189,7 @@ details summary::-webkit-details-marker{display:none}
 .cal .wd{font-size:11px;color:var(--t2);padding-bottom:4px}
 .cd{position:relative;height:40px;display:grid;place-items:center}
 .cd span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-variant-numeric:tabular-nums}
-.cd.has span{background:var(--accent);color:#fff;font-weight:600}
+.cd.has span{background:var(--accent);color:var(--on-acc);font-weight:600}
 .cd.today span{box-shadow:inset 0 0 0 1.5px var(--t1)}
 .cd.sel:not(.has) span{background:var(--s3)}
 .cd.sel.has span{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
@@ -331,7 +349,7 @@ details.bd .sub{margin-top:4px}
 .wcard .t{font-size:17px;font-weight:600;margin-top:4px}
 .wv{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:4px;white-space:nowrap}.wv small{font-size:15px;font-weight:500;color:var(--t2);margin-left:4px}
 .wv .wd{font-size:15px;font-weight:600;margin-left:8px}.wd.accent{color:var(--accent)}.wd.warn{color:var(--warn)}
-.wbtn{flex:0 0 auto;font-size:15px;font-weight:600;color:var(--accent);padding:8px 16px;border-radius:18px;background:var(--s2);white-space:nowrap}.wkadj .wbtn{background:var(--accent);color:#fff}
+.wbtn{flex:0 0 auto;font-size:15px;font-weight:600;color:var(--accent);padding:8px 16px;border-radius:18px;background:var(--s2);white-space:nowrap}.wkadj .wbtn{background:var(--accent);color:var(--on-acc)}
 .wtoday{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;padding:8px 12px;border-radius:12px;background:var(--s2);font-size:17px;font-weight:600;color:var(--t1)}
 .wtoday span{font-size:11px;font-weight:500;color:var(--t2)}
 .wtip{margin-top:16px;font-size:13px;color:var(--t2);min-height:18px}.wtip b{color:var(--t1);font-weight:600}.wtip span{color:var(--accent)}
@@ -372,6 +390,20 @@ details.bd .sub{margin-top:4px}
 .svtr{margin-top:8px;font-size:13px;color:var(--t1);line-height:1.45}
 .svgo{margin-top:12px;font-size:13px;font-weight:600}
 .bal3 .v small{font-size:13px;font-weight:500;color:var(--t2);margin-left:4px}
+.goalrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.link.sm{font-size:13px;color:var(--t2);font-weight:500}
+.icon-btn.sm{background:transparent;color:var(--accent)}
+.inrow{display:flex;align-items:center;gap:8px;width:100%;margin-top:16px;padding-top:12px;border-top:.5px solid var(--sep);font-size:15px;font-weight:600;color:var(--accent);text-align:left}
+.inrow svg{width:16px;height:16px;color:var(--t3)}
+.wrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:12px;padding-top:12px;padding-bottom:12px}
+.wrow .wmain{display:flex;align-items:baseline;gap:12px;min-width:0;text-align:left}
+.wrow .wv{font-size:22px;font-weight:700;white-space:nowrap}.wrow .wv small{font-size:13px;margin-left:4px;color:var(--t2);font-weight:500}
+.wrow .wd{font-size:13px;margin-left:8px}
+.wbtn.ghost{color:var(--t2)}
+.mslot{margin-top:8px}
+.mh{display:flex;align-items:center;gap:8px;width:100%;padding:12px 16px;text-align:left}
+.mh b{font-size:15px;font-weight:600;flex:1}.mh .num{font-size:13px;color:var(--t2)}
+.mslot .row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .legend3{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin-top:12px}
 .legend3 div{font-size:11px;color:var(--t2);line-height:1.35}
 .legend3 span{display:block}
@@ -404,7 +436,7 @@ details.bd .sub{margin-top:4px}
 .restbtns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
 .restbtns button{height:44px;border-radius:12px;background:var(--s2);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .restbtns button small{font-size:11px;font-weight:500;color:var(--t2);margin-left:4px}
-.restbtns button.on{background:var(--accent);color:#fff}.restbtns button.on small{color:rgba(255,255,255,.8)}
+.restbtns button.on{background:var(--accent);color:var(--on-acc)}.restbtns button.on small{color:var(--on-acc);opacity:.8}
 .rt{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;pointer-events:none;z-index:65;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:99px;background:var(--toast);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 8px 24px rgba(0,0,0,.2);transition:.25s}
 body.rt-on .rt{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 body.rt-on .toast{bottom:calc(160px + env(safe-area-inset-bottom))}
@@ -414,7 +446,7 @@ body.rt-on .toast{bottom:calc(160px + env(safe-area-inset-bottom))}
 .rt-time{font-size:22px;font-weight:700;min-width:64px;letter-spacing:-.01em}
 .rt button{height:32px;min-width:44px;padding:0 8px;border-radius:99px;background:var(--s2);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .rt .rt-x{min-width:32px;color:var(--t2)}
-.rt.done{background:var(--accent)}.rt.done .rt-time{color:#fff;min-width:120px}.rt.done button{display:none}.rt.done .rt-ring{display:none}
+.rt.done{background:var(--accent)}.rt.done .rt-time{color:var(--on-acc);min-width:120px}.rt.done button{display:none}.rt.done .rt-ring{display:none}
 .daychips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .daychips button{height:36px;border-radius:10px;background:var(--pc);font-size:15px;font-weight:500;color:var(--t2)}
 .daychips button.on{background:var(--t1);color:var(--on-t1);font-weight:600}
@@ -1138,10 +1170,12 @@ const EB = () => (S.eatBack == null ? .5 : +S.eatBack);
 /* 外観：'dark' | 'light' | 'auto'（端末の設定に合わせる） */
 const mqLight = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
 const isLight = () => S.theme === 'light' || (S.theme === 'auto' && mqLight && mqLight.matches);
+const THEMES = [['light', 'ライト'], ['dark', 'ダーク'], ['blue', 'ブルー'], ['red', 'レッド']];
+const THEME_BG = { light: '#F2F2F7', dark: '#000000', blue: '#0B1220', red: '#160B0E' };
 function applyTheme() {
-  const light = isLight();
-  document.documentElement.dataset.theme = light ? 'light' : 'dark';
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = light ? '#F2F2F7' : '#000000';
+  const t = S.theme === 'blue' || S.theme === 'red' ? S.theme : isLight() ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = THEME_BG[t];
 }
 applyTheme();
 if (mqLight && mqLight.addEventListener) mqLight.addEventListener('change', () => { if (S.theme === 'auto') { applyTheme(); render(); } });
@@ -1189,26 +1223,26 @@ const sumOf = arr => arr.reduce((a, m) => ({ kcal: a.kcal + m.kcal, p: a.p + m.p
 
 /* PFCセル：ラベル／値／目標／バー の4段固定。桁が増えても列の高さと位置がそろう */
 function pfcCells(v, T) {
-  return [['p', 'タンパク質'], ['f', '脂質'], ['c', '炭水化物']].map(([k, n]) => {
+  return [['p', 'たんぱく質'], ['f', '脂質'], ['c', '炭水化物']].map(([k, n]) => {
     const x = v[k], tg = T ? T[k] : 0, w = tg ? Math.min(100, x / tg * 100) : 0, over = T && x > tg && k !== 'p';
-    return `<div class="pc"><div class="lbl">${n}</div><div class="v num">${Math.round(x).toLocaleString()}<small>g</small></div>${T ? `<div class="tg num">目標 ${Math.round(tg)}g</div><div class="bar thin ${over ? 'over' : ''}"><i style="width:${w}%"></i></div>` : ''}</div>`;
+    return `<div class="pc"><div class="lbl">${n}</div><div class="v num">${Math.round(x).toLocaleString()}<small>${T ? `/ ${Math.round(tg)}g` : 'g'}</small></div>${T ? `<div class="bar thin ${over ? 'over' : ''}"><i style="width:${w}%"></i></div>` : ''}</div>`;
   }).join('');
 }
 function renderHome() {
   const T = S.targets, meals = (S.meals[today()] || []).slice().sort((a, b) => a.t < b.t ? -1 : 1), sum = sumOf(meals);
   const pfc = pfcCells(sum, T);
+  // 食事：時間帯ごとに1枚。見出しの＋で追加、空の時間帯は見出しだけ
   const slots = SLOTS.map(([k, n]) => {
     const ms = meals.filter(m => m.slot === k), kc = Math.round(sumOf(ms).kcal);
-    return `<div class="sec"><b>${n}</b><span class="num">${kc ? kc.toLocaleString() + ' kcal' : ''}</span></div><div class="group">
-      ${ms.map(m => `<button class="row" data-act="editMeal" data-id="${m.id}"><span class="tm num">${m.t}</span><div class="grow"><div class="t">${esc(m.name)}</div><div class="s num">P ${fmtN(r1(m.p))} · F ${fmtN(r1(m.f))} · C ${fmtN(r1(m.c))}</div></div><span class="kc">${Math.round(m.kcal).toLocaleString()} kcal</span></button>`).join('')}
-      <button class="row" data-act="food" data-slot="${k}"><span class="plus sm">${I.plus}</span><span class="grow accent" style="font-size:17px">追加</span></button></div>`;
+    return `<div class="group mslot"><button class="mh" data-act="food" data-slot="${k}"><b>${n}</b><span class="num">${kc ? kc.toLocaleString() + ' kcal' : ''}</span><span class="plus sm">${I.plus}</span></button>
+      ${ms.map(m => `<button class="row" data-act="editMeal" data-id="${m.id}"><span class="tm num">${m.t}</span><span class="grow t">${esc(m.name)}</span><span class="kc num">${Math.round(m.kcal).toLocaleString()}</span></button>`).join('')}</div>`;
   }).join('');
-  const since = sinceLastMeal();
-  $('#tab-home').innerHTML = header('今日') + coachHomeCards() + balanceHero(sum, pfc) + solverBtn() + weightCard() + `
-    <div class="sec"><b>トレーニング</b><button class="share-btn" data-act="share" data-v="train">${I.share}シェア</button></div>
+  const hasTrain = S.logs.some(l => l.date === today()) || S.cardio.some(c => c.date === today());
+  $('#tab-home').innerHTML = header('今日') + coachHomeCards() + balanceHero(sum, pfc) + weightCard() + `
+    <div class="sec"><b>トレーニング</b>${hasTrain ? `<button class="icon-btn sm" data-act="share" data-v="train" aria-label="シェア">${I.share}</button>` : ''}</div>
     ${trainCards()}
     ${exerciseGroup()}
-    <div class="sec" style="margin-top:32px"><b style="font-size:22px">食事</b>${since ? `<span class="num ${since.over ? 'warn' : ''}">前の食事から ${since.txt}</span>` : ''}</div>
+    <div class="sec"><b>食事</b><span class="num">${Math.round(sum.kcal).toLocaleString()} kcal</span></div>
     ${slots}${dayDoneRow()}`;
 }
 
@@ -1244,37 +1278,39 @@ function diffTone(diff) {
   return Math.abs(diff) > tol ? 'warn' : 'accent';
 }
 function balanceHero(sum, pfc) {
-  const top = `<div class="card-top">${seg('bview', [['day', '今日'], ['week', '今週']], balView)}${balView === 'day' ? `<button class="share-btn" data-act="share" data-v="balance">${I.share}シェア</button>` : ''}</div>`;
-  return `<div class="card">${top}${balView === 'week' ? weekBody() : dayBody(sum) + `<div class="pfc">${pfc}</div>`}</div>`;
+  const top = `<div class="card-top">${seg('bview', [['day', '今日'], ['week', '今週']], balView)}${balView === 'day' ? `<button class="icon-btn sm" data-act="share" data-v="balance" aria-label="シェア">${I.share}</button>` : ''}</div>`;
+  return `<div class="card">${top}${balView === 'week' ? weekBody() : dayBody(sum) + `<div class="pfc">${pfc}</div>${solverRow()}`}</div>`;
 }
 function dayBody(sum) {
   const b = burnOf(today()), intake = Math.round(sum.kcal), bal = intake - b.total, eb = EB();
-  const target = Math.round(S.targets.kcal), ex = b.strength + b.cardio, exC = Math.round(ex * eb);
-  const room = target + exC - intake, eatTo = target + exC, goal = eatTo - b.total;          // goal：目標の収支（例：−420）
-  const mx = Math.max(b.total, intake, eatTo, 1), pc = v => Math.min(100, v / mx * 100);
-  return `<div class="hero" style="margin-top:12px">${signed(bal)}<small>kcal</small></div>
-    <div class="goalline ${room >= 0 ? '' : 'over'}">${room >= 0
-      ? `あと <b class="accent">${room.toLocaleString()}</b> kcal 食べられる`
-      : `目標より <b class="warn">${(-room).toLocaleString()}</b> kcal オーバー`}</div>
-    <div class="scale">
-      <div class="track"><i class="${room >= 0 ? '' : 'over'}" style="width:${pc(intake)}%"></i>
-        <span class="tick tk-goal" style="left:${pc(eatTo)}%"></span><span class="tick tk-zero" style="left:${pc(b.total)}%"></span></div>
-      <div class="legend3 num">
-        <div><i class="k k-in"></i><span>摂取</span><b>${intake.toLocaleString()}</b></div>
-        <div><i class="k k-goal"></i><span>ここまで食べてOK</span><b class="accent">${eatTo.toLocaleString()}</b><em>収支 ${signed(goal)}</em></div>
-        <div><i class="k k-zero"></i><span>消費</span><b>${b.total.toLocaleString()}</b><em>収支 ±0</em></div>
-      </div>
+  const target = Math.round(S.targets.kcal), exC = Math.round((b.strength + b.cardio) * eb), eatTo = target + exC, room = eatTo - intake;
+  return `<div class="hero" style="margin-top:16px">${signed(bal)}<small>kcal</small></div>
+    <div class="goalrow"><div class="goalline ${room >= 0 ? '' : 'over'}">${room >= 0
+      ? `あと <b class="accent">${room.toLocaleString()}</b> kcal`
+      : `<b class="warn">${(-room).toLocaleString()}</b> kcal オーバー`}</div><button class="link sm" data-act="balInfo">内訳</button></div>
+    <div class="scale"><div class="track"><i class="${room >= 0 ? '' : 'over'}" style="width:${Math.min(100, intake / Math.max(1, eatTo) * 100)}%"></i></div></div>`;
+}
+/* 収支の内訳（ホームから外して、必要な時だけ開く） */
+function balInfoSheet() {
+  const b = burnOf(today()), intake = Math.round(sumOf(mealsToday()).kcal), eb = EB(), ex = b.strength + b.cardio;
+  const target = Math.round(S.targets.kcal), exC = Math.round(ex * eb), eatTo = target + exC, room = eatTo - intake, goal = eatTo - b.total;
+  openSheet(`<div class="sh-h"><button data-act="close">閉じる</button><h3>収支の内訳</h3><span style="min-width:64px"></span></div>
+    <div class="group">
+      <div class="row"><span class="grow">摂取</span><span class="kc num">${intake.toLocaleString()} kcal</span></div>
+      <div class="row"><span class="grow">消費</span><span class="kc num">${b.total.toLocaleString()} kcal</span></div>
+      <div class="row"><span class="grow">ここまで食べてOK</span><span class="kc num accent">${eatTo.toLocaleString()} kcal</span></div>
+      <div class="row"><span class="grow">そのときの収支</span><span class="kc num">${signed(goal)} kcal</span></div>
     </div>
-    <details class="bd"><summary>計算のしくみ</summary>
-      <div class="budget num">
+    <div class="slbl">計算</div>
+      <div class="card"><div class="budget num">
         <div><div class="lbl">目標摂取</div><div class="v">${target.toLocaleString()}</div></div><span class="op">＋</span>
         <div><div class="lbl">運動×${Math.round(eb * 100)}%</div><div class="v">${exC.toLocaleString()}</div></div><span class="op">−</span>
         <div><div class="lbl">摂取</div><div class="v">${intake.toLocaleString()}</div></div><span class="op">＝</span>
         <div><div class="lbl">${room >= 0 ? 'あと' : 'オーバー'}</div><div class="v ${room >= 0 ? 'accent' : 'warn'}">${Math.abs(room).toLocaleString()}</div></div>
       </div>
-      <div class="sub num">収支 ＝ 摂取 − 消費。消費 ＝ 日常 ${b.base.toLocaleString()}（基礎代謝×活動係数・1日分）＋ 筋トレ ${b.strength} ＋ 有酸素 ${b.cardio}。<br>運動で消費した ${ex.toLocaleString()} kcal のうち ${Math.round(eb * 100)}% を「食べてOK」に足しています（設定で変更）。<br>朝は1日分の消費が先に入るので大きなマイナスから始まり、食べるほど目標の収支 ${signed(goal)} に近づきます。</div>
+      </div><div class="sub num" style="margin:8px 4px 0">収支 ＝ 摂取 − 消費。消費 ＝ 日常 ${b.base.toLocaleString()}（基礎代謝×活動係数・1日分）＋ 筋トレ ${b.strength} ＋ 有酸素 ${b.cardio}。<br>運動で消費した ${ex.toLocaleString()} kcal のうち ${Math.round(eb * 100)}% を「食べてOK」に足しています（設定で変更）。<br>朝は1日分の消費が先に入るので大きなマイナスから始まり、食べるほど目標の収支 ${signed(goal)} に近づきます。</div>
       <button class="link" data-act="calcInfo">計算式と出典を見る ›</button>
-    </details>`;
+`);
 }
 function weekBody() {
   const w = weekStats(wkOff), md = k => { const d = parseKey(k); return `${d.getMonth() + 1}/${d.getDate()}`; };
@@ -1317,11 +1353,11 @@ function exerciseGroup() {
   const td = today(), logs = S.logs.filter(l => l.date === td), cs = S.cardio.filter(c => c.date === td);
   const byEx = {}; logs.forEach(l => (byEx[l.ex] = byEx[l.ex] || []).push(l));
   const prs = new Set(trainRows(td).rows.filter(r => r.pr).map(r => r.n));
-  const rows = Object.entries(byEx).map(([ex, ls]) => `<div class="row"><div class="grow"><div class="t">${esc(ex)}${prs.has(ex) ? ' <span class="pill a">1RM更新</span>' : ''}</div><div class="s num">${setsSummary(ls)}</div></div><span class="kc">${ls.reduce((a, l) => a + strengthKcal(l), 0)} kcal</span></div>`).join('')
-    + cs.map(c => `<div class="row"><div class="grow"><div class="t">${esc(c.name)}</div><div class="s num">有酸素 · ${LVL[c.lvl]} · ${c.min}分</div></div><span class="kc">${c.kcal.toLocaleString()} kcal</span></div>`).join('');
+  const rows = Object.entries(byEx).map(([ex, ls]) => `<div class="row"><div class="grow"><div class="t">${esc(ex)}${prs.has(ex) ? ' <span class="pill a">1RM更新</span>' : ''}</div><div class="s num">${setsSummary(ls)}</div></div></div>`).join('')
+    + cs.map(c => `<div class="row"><div class="grow"><div class="t">${esc(c.name)}</div><div class="s num">${LVL[c.lvl]} · ${c.min}分</div></div></div>`).join('');
   const b = burnOf(td);
-  return `<div class="sec"><span>今日の記録</span><span class="num">${(b.strength + b.cardio).toLocaleString()} kcal</span></div><div class="group">${rows}
-    <button class="row" data-act="goLog"><span class="plus sm">${I.plus}</span><span class="grow accent" style="font-size:17px">筋トレ・有酸素を記録</span>${I.chev}</button></div>`;
+  return `<div class="group">${rows}
+    <button class="row" data-act="goLog"><span class="plus sm">${I.plus}</span><span class="grow accent">記録する</span></button></div>`;
 }
 
 /* ----- 有酸素（記録タブ内） ----- */
@@ -1336,15 +1372,9 @@ function updCardio() {
 
 function trainCards() {
   const td = today();
-  if (!S.plans.length) return `<div class="card empty"><div class="muted">MAX更新のプランを作ると、<br>今日やるメニューがここに出ます</div><button class="btn" data-act="goPlan">プランを作る</button></div>`;
+  if (!S.plans.length) return '';
   const items = S.plans.flatMap(P => P.sessions.filter(s => s.date === td).map(s => ({ P, s })));
-  if (!items.length) {
-    // プランの種目は今日は予定なし（他の部位のトレは自由）。プランごとの次回だけ小さく出す
-    const nexts = S.plans.filter(P => !isFinished(P)).map(P => ({ P, s: P.sessions.find(s => s.date > td && !s.done) })).filter(x => x.s).sort((a, b) => a.s.date < b.s.date ? -1 : 1);
-    if (!nexts.length) return '';
-    return `<div class="lbl" style="margin:0 4px 8px">プランの次回</div><div class="group">${nexts.map(({ P, s }) => `<button class="row" data-act="openPlanFromHome" data-id="${P.id}">
-      <span class="d">${fmtD(s.date)}</span><div class="grow"><div class="t">${esc(P.ex)}</div><div class="s num">${s.max ? `MAX ${fmtN(s.w)}kg` : fmtSet(s.w, s.r, s.sets)} · ${kindLabel(s)}</div></div>${I.chev}</button>`).join('')}</div>`;
-  }
+  if (!items.length) return '';
   return items.map(({ P, s }) => {
     const left = diffDays(td, P.targetDate), cd = left > 0 ? `MAXまで ${left}日` : left === 0 ? 'MAX当日' : '';
     const top = `<div class="card-top"><span class="lbl">${esc(P.ex)}</span><span class="pill ${s.max ? 'w' : 'a'}">${s.max ? 'MAX挑戦' : (kindLabel(s) || PH[s.ph])}</span></div>`;
@@ -1968,21 +1998,18 @@ const monthGap = (a, b) => (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5)
 /* ホームの小さなカード */
 function weightCard() {
   const s = wSummary(), tw = wOn(today());
-  if (!s.last) return `<button class="card wcard" data-act="weigh"><div class="grow"><div class="lbl">体重</div><div class="t">今朝の体重を記録する</div><div class="sub" style="margin:4px 0 0">週・月ごとの増減がグラフで見られます</div></div><span class="plus">${I.plus}</span></button>`;
+  if (!s.last) return `<button class="card wrow" data-act="weigh"><span class="lbl">体重</span><span class="grow muted">今朝の体重を記録</span><span class="plus sm">${I.plus}</span></button>`;
   const j = s.diff != null ? wJudge(s.diff, s.pace) : null;
-  return `<div class="card wcard"><button class="grow wmain" data-act="goWeight">
-      <div class="lbl">体重 · 7日平均</div>
-      <div class="wv num">${(s.cur ?? s.last.kg).toFixed(1)}<small>kg</small>${s.diff != null ? `<span class="wd ${j.c}">${kgS(s.diff)}kg</span>` : ''}</div>
-      <div class="sub" style="margin:4px 0 0">${s.diff != null ? `先週より · ${j.t}` : '1週間続けると先週との差が出ます'}</div></button>
-    ${tw == null ? `<button class="wbtn" data-act="weigh">記録</button>` : `<button class="wtoday num" data-act="weigh"><span>今日</span>${tw.toFixed(1)}</button>`}</div>`;
+  return `<div class="card wrow"><button class="grow wmain" data-act="goWeight"><span class="lbl">体重</span>
+      <span class="wv num">${(s.cur ?? s.last.kg).toFixed(1)}<small>kg</small>${s.diff != null ? `<span class="wd ${j.c}">${kgS(s.diff)}</span>` : ''}</span></button>
+    ${tw == null ? `<button class="wbtn" data-act="weigh">記録</button>` : `<button class="wbtn ghost num" data-act="weigh">今日 ${tw.toFixed(1)}</button>`}</div>`;
 }
 function weighSheet(date) {
   const k = date || today(), v = wOn(k) ?? (wSorted().slice(-1)[0] || {}).kg ?? S.body.bw;
   openSheet(`<div class="sh-h"><button data-act="close">キャンセル</button><h3>体重を記録</h3><button data-act="saveWeight" style="font-weight:600">保存</button></div>
     <div class="group"><label class="row"><span class="grow">日付</span><input type="date" id="wdt" value="${k}" max="${today()}" style="background:transparent;color:var(--t2);font-size:17px;padding:4px 0;text-align:right"></label></div>
     <div style="margin-top:12px">${seg('wkind', [['am', '朝'], ['pm', '夜・InBodyなど']], 'am')}</div>
-    <div class="card" style="margin-top:12px"><div class="srow" style="border:0"><span>体重</span>${stepper('wkg', Number(v).toFixed(1), .1, 'kg')}</div></div>
-    <div class="sub" style="margin:8px 4px 0">毎朝、起きてトイレのあと・食べる前に測ると、日々のブレが小さくなります。グラフ・カロリー計算・TDEEコーチには朝の値だけを使い、夜の値は別に保存します。</div>`);
+    <div class="card" style="margin-top:12px"><div class="srow" style="border:0"><span>体重</span>${stepper('wkg', Number(v).toFixed(1), .1, 'kg')}</div></div>`);
   $('#panel').dataset.wkind = 'am';
 }
 function saveWeight() {
@@ -2006,12 +2033,11 @@ function renderWeight(kindSeg) {
   if (!s.last) hero = `<div class="card empty"><div class="muted">まだ記録がありません。<br>毎日記録すると、週・月ごとの増減が見えるようになります</div><button class="btn" data-act="weigh">今日の体重を記録</button></div>`;
   else {
     const j = s.diff != null ? wJudge(s.diff, s.pace) : null;
-    const adv = `<button class="wkadj svbtn" style="margin-top:16px" data-act="coach"><span class="svic">${I.bolt}</span><div class="grow"><div class="t" style="font-size:15px">TDEEコーチ</div><div class="s">摂取と朝体重から本当の維持カロリーを出して、毎週調整案を出します</div></div>${I.chev}</button>`;
+    const adv = `<button class="wkadj svbtn" style="margin-top:16px" data-act="coach"><span class="svic">${I.bolt}</span><div class="grow"><div class="t" style="font-size:15px">TDEEコーチ</div></div>${I.chev}</button>`;
     hero = `<div class="card">
-      <div class="card-top"><span class="lbl">7日平均</span><span style="display:flex;gap:8px;align-items:center"><button class="share-btn" data-act="share" data-v="weight">${I.share}シェア</button><button class="wbtn" data-act="weigh">${wOn(today()) == null ? '今日の体重を記録' : `今日 ${wOn(today()).toFixed(1)}kg`}</button></span></div>
+      <div class="card-top"><span class="lbl">7日平均</span><span style="display:flex;gap:8px;align-items:center"><button class="icon-btn sm" data-act="share" data-v="weight" aria-label="シェア">${I.share}</button><button class="wbtn" data-act="weigh">${wOn(today()) == null ? '今日の体重を記録' : `今日 ${wOn(today()).toFixed(1)}kg`}</button></span></div>
       <div class="hero" style="margin-top:4px">${(s.cur ?? s.last.kg).toFixed(1)}<small>kg</small></div>
-      <div class="goalline">${s.diff != null ? `先週より <b class="${j.c}">${kgS(s.diff)}kg</b> · ${j.t}` : '1週間続けると先週との差が出ます'}</div>
-      <div class="sub num" style="margin-top:4px">目標ペース（${MODE[S.mode]}）：週 ${S.mode === 'maint' ? '±0' : kgS(s.pace, 2)}kg</div>
+      <div class="goalline">${s.diff != null ? `先週より <b class="${j.c}">${kgS(s.diff)}kg</b>` : '1週間続けると先週との差が出ます'}</div>
       ${adv}
       <div class="wtip num" id="wtip"></div>
       <div id="wchart"></div>
@@ -2024,8 +2050,7 @@ function renderWeight(kindSeg) {
   const list = per.length ? `<div class="group">${per.map(p => { const j = p.diff != null ? wJudge(p.diff, pp) : null, w = p.diff != null ? Math.max(2, Math.abs(p.diff) / maxAbs * 50) : 0;
     return `<div class="row wrow"><div class="wl"><div class="t num">${label(p)}</div><div class="s num">平均 ${p.avg.toFixed(1)}kg · ${p.n}日</div></div>
       <div class="wbar"><i class="${p.diff == null ? '' : p.diff > 0 ? 'up' : 'dn'} ${j ? j.c : ''}" style="width:${w}%"></i></div>
-      <span class="kc num ${j && j.c === 'warn' ? 'warn' : ''}">${p.diff == null ? '—' : kgS(p.diff) + 'kg'}</span></div>`; }).join('')}</div>
-    <div class="sub" style="margin:8px 4px 0">前の${wUnit === 'week' ? '週' : '月'}の平均との差。棒は右が増加、左が減少。目標ペースは${wUnit === 'week' ? '週' : '月'} ${S.mode === 'maint' ? '±0' : kgS(pp, 2)}kg</div>` : '';
+      <span class="kc num ${j && j.c === 'warn' ? 'warn' : ''}">${p.diff == null ? '—' : kgS(p.diff) + 'kg'}</span></div>`; }).join('')}</div>` : '';
   const histAllW = wSorted().reverse(), hist = histAllW.slice(0, wAll ? 400 : 14);
   $('#tab-log').innerHTML = header('記録') + kindSeg + hero + `
     <div class="sec"><b>増減</b></div>
@@ -2171,7 +2196,7 @@ function settingsSheet() {
   const T = S.targets;
   const r = (id, l, v, u) => `<label class="row"><span class="grow">${l}</span><input class="r num" id="${id}" type="number" inputmode="decimal" value="${v}"><span class="unit">${u}</span></label>`;
   openSheet(`<div class="sh-h"><button data-act="close">キャンセル</button><h3>設定</h3><button data-act="saveSettings" style="font-weight:600">保存</button></div>
-    <div class="slbl" style="margin-top:4px">外観</div>${seg('stheme', [['light', 'ライト'], ['dark', 'ダーク'], ['auto', '端末に合わせる']], S.theme || 'dark')}
+    <div class="slbl" style="margin-top:4px">外観</div>${seg('stheme', [...THEMES, ['auto', '自動']], S.theme || 'dark')}
     <div class="slbl">からだ</div>
     ${profileFields('s', st.b)}
     <div id="srefs" style="margin-top:16px">${refCards(st.b, st.mode)}</div>
@@ -2213,7 +2238,7 @@ function openTutorial() {
   const mockCal = `<div class="mock"><div class="tiles" style="grid-template-columns:repeat(3,1fr)"><div class="tile" style="background:var(--s2)"><div class="n">胸</div><div class="v">今日</div></div><div class="tile" style="background:var(--s2)"><div class="n">背中</div><div class="v">2日前</div></div><div class="tile" style="background:var(--s2)"><div class="n">脚</div><div class="v warn">8日前</div></div></div></div>`;
   const slides = [
     `<div class="logo">${logoSVG(112)}</div><h2>Workout Planner</h2><p>食事と筋トレを、ひとつに。</p>
-     <div class="setup" style="max-width:280px"><div class="lbl" style="text-align:center;margin-bottom:8px">見た目を選ぶ</div>${seg('ttheme', [['light', 'ライト'], ['dark', 'ダーク']], isLight() ? 'light' : 'dark')}</div>`,
+     <div class="setup" style="max-width:320px"><div class="lbl" style="text-align:center;margin-bottom:8px">見た目を選ぶ</div>${seg('ttheme', THEMES, document.documentElement.dataset.theme || 'dark')}</div>`,
     `${mockHome}<h2>食事</h2><p>食品名で検索して、朝・昼・夜に追加。\n残りカロリーがすぐわかる。</p>`,
     `${mockPlan}<h2>プラン</h2><p>種目ごとに目標重量を入れるだけ。\nMAX更新メニューを自動で作成。</p>`,
     `${mockCal}<h2>カレンダー</h2><p>トレした日と、部位ごとに\n最後にやった日がひと目でわかる。</p>`,
@@ -2482,6 +2507,11 @@ function svInput() {
   const room = Math.round(S.targets.kcal) + Math.round(ex * EB()) - Math.round(eaten.kcal);   // ホームの「あと◯kcal」と同じ
   return { target: { kcal: S.targets.kcal, p: S.targets.p, f: S.targets.f, c: S.targets.c }, eaten, room };
 }
+function solverRow() {
+  const inp = svInput(), st = svStatus(inp.target, inp.eaten, inp.room);
+  if (st.done) return '';
+  return `<button class="inrow" data-act="solver"><span class="grow">あと何食べる？</span>${I.chev}</button>`;
+}
 function solverBtn() {
   const inp = svInput(), st = svStatus(inp.target, inp.eaten, inp.room), L = SV.LABEL;
   const sub = st.done ? 'PFCはほぼ目標どおり' : `残り${Math.max(0, st.room).toLocaleString()}kcal · ${st.def.map(n => `${L[n]}あと${Math.round(st.rem[n])}g`).join(' · ')}`;
@@ -2504,7 +2534,7 @@ function solverSheet() {
       <div class="svdiff num"><div><span>kcal</span><b class="${pl.diff.kcal > 0 ? 'warn' : ''}">${pm(pl.diff.kcal)}</b></div>${SV.NAMES.map(n => `<div><span>${n.toUpperCase()}</span><b class="${Math.abs(pl.diff[n]) <= SV.TOL ? 'accent' : ''}">${pm(pl.diff[n])}</b></div>`).join('')}</div>
       <div class="sub" style="margin:4px 0 0">食べたあとの目標との差（kcalは残り枠との差）</div>
       ${pl.trade ? `<div class="svtr num">${svRes.plans[0].id === 'strict' ? '厳守案より' : ''} ${pl.trade.kcal >= 0 ? '+' : '−'}${Math.abs(pl.trade.kcal)}kcal と引き換えに ${pl.trade.gain.map(g => `${L[g.n]} ${pm(g.g)}g`).join('・')}（${SV.NAMES.filter(n => st.def.includes(n)).map(n => `${L[n]} ${fmtN(r1(pl.after[n]))}/${S.targets[n]}g`).join('・')}）</div>` : ''}
-      <div class="svgo accent">タップで今日の記録に追加</div>
+      
     </button>${trade && i === 1 ? '</div>' : ''}`;
   };
   openSheet(`<div class="sh-h"><button data-act="close">閉じる</button><h3>あと何食べる？</h3><span style="min-width:64px"></span></div>
@@ -2514,8 +2544,7 @@ function solverSheet() {
     <div class="slbl">食品の出どころ</div>${seg('svsrc', SV_SRC, src)}
     ${src === 'home' && !svPool('home').length ? '<div class="svmsg">まだ食事の記録やマイメニューがありません。記録がたまると「自宅にあるもの」から提案できます。</div>' : ''}
     <div style="margin-top:12px">${svRes.plans.map(card).join('')}</div>
-    <div class="group" style="margin-top:12px"><label class="row"><span class="grow">お菓子・ジャンクも候補に入れる</span><span class="switch"><input type="checkbox" data-act="svJunk" ${S.solver.junk ? 'checked' : ''}><span></span></span></label><button class="row" data-act="svEx"><span class="grow">除外する食品</span><span class="val">${(S.solver.ex || []).length ? esc(S.solver.ex.join('、')) : 'なし'}</span>${I.chev}</button></div>
-    <div class="sub" style="margin:8px 4px 0">ふだんの食事から、1人前に近い量で提案します（1品600kcalまで、丼・定食などは1人前、お菓子・ファストフード・ラーメン・居酒屋メニューは除く）。カロリー厳守案と手軽な案は残りカロリーを超えません。目標を超えている脂質・炭水化物が主体の食品は選びません（たんぱく質は少し超えても許容）。値は推定です。</div>`);
+    <div class="group" style="margin-top:12px"><label class="row"><span class="grow">お菓子・ジャンクも候補に入れる</span><span class="switch"><input type="checkbox" data-act="svJunk" ${S.solver.junk ? 'checked' : ''}><span></span></span></label><button class="row" data-act="svEx"><span class="grow">除外する食品</span><span class="val">${(S.solver.ex || []).length ? esc(S.solver.ex.join('、')) : 'なし'}</span>${I.chev}</button></div>`);
 }
 function svAddPlan(i) {
   const pl = svRes && svRes.plans[i]; if (!pl) return;
@@ -2559,6 +2588,7 @@ function coachHomeCards() {
   if (P && P.end && today() > P.end) out += `<button class="card svbtn" data-act="phaseSwitch" data-id="${N ? N.id : ''}"><span class="svic">${I.right}</span><div class="grow"><div class="t">${esc(P.name)}の期間が終わりました</div><div class="s">${N ? `${esc(N.name)}への切り替えを確認する` : '次のフェーズを登録してください'}</div></div>${I.chev}</button>`;
   if (P && coDue()) {
     const { est, adj } = coRun();
+    if (!est.ok || !adj.delta) return out;                // 判定できない週・調整なしの週はホームに出さない
     const sub = !est.ok ? (est.reason === 'phase' ? `フェーズ開始から7日間は判定しません（あと${est.waitDays}日）` : `あと${est.needDays}日分の記録が必要です`)
       : `${adj.delta ? `調整案 ${signed(adj.delta)}kcal · ` : 'ペースどおり · '}実績 ${kgS(est.paceWeek, 2)} / 目標 ${kgS(P.pace, 2)}kg/週`;
     out += `<button class="card svbtn" data-act="coach"><span class="svic">${I.bolt}</span><div class="grow"><div class="t">今週の判定</div><div class="s num">${sub}</div></div>${I.chev}</button>`;
@@ -2567,7 +2597,7 @@ function coachHomeCards() {
 }
 function dayDoneRow() {
   const on = !!(S.dayDone || {})[today()];
-  return `<div class="group" style="margin-top:12px"><label class="row"><span class="grow">今日の食事記録は完了<div class="s" style="white-space:normal">オンにした日だけ、TDEEの計算に使います</div></span><span class="switch"><input type="checkbox" data-act="coDone" data-v="${today()}" ${on ? 'checked' : ''}><span></span></span></label></div>`;
+  return `<div class="group" style="margin-top:12px"><label class="row"><span class="grow">食事の記録を完了</span><span class="switch"><input type="checkbox" data-act="coDone" data-v="${today()}" ${on ? 'checked' : ''}><span></span></span></label></div>`;
 }
 function coachSheet() {
   const { est, adj, P } = coRun(), L = n => n.toLocaleString();
@@ -2713,7 +2743,7 @@ function renderVolume(kindSeg) {
       <div class="wknav" style="margin-top:0"><button class="icon-btn sm" data-act="volNav" data-v="-1" aria-label="前へ">${I.left}</button>
         <span class="num">${volLabel(v, volUnit)}${cur ? (volUnit === 'week' ? ' · 今週' : ' · 今月') : ''}</span>
         <button class="icon-btn sm flip" data-act="volNav" data-v="1" aria-label="次へ" ${cur ? 'disabled' : ''}>${I.left}</button></div>
-      <div class="card-top" style="margin-top:16px"><span class="lbl">総重量</span>${v.total > 0 ? `<span style="display:flex;gap:12px">${volUnit === 'month' ? `<button class="share-btn" data-act="share" data-v="month">${I.share}月間ハイライト</button>` : ''}<button class="share-btn" data-act="share" data-v="volume">${I.share}シェア</button></span>` : ''}</div>
+      <div class="card-top" style="margin-top:16px"><span class="lbl">総重量</span>${v.total > 0 ? `<span style="display:flex;gap:12px">${volUnit === 'month' ? `<button class="icon-btn sm" aria-label="シェア" data-act="share" data-v="month">${I.share}月間ハイライト</button>` : ''}<button class="icon-btn sm" aria-label="シェア" data-act="share" data-v="volume">${I.share}</button></span>` : ''}</div>
       <div class="hero" style="margin-top:4px">${fmtVol(v.total)}<small>kg</small></div>
       <div class="goalline">${v.chg == null ? (v.total ? `前の${un}の記録なし` : 'この期間の筋トレ記録はありません') : `前の${un}より <b class="${v.chg >= 0 ? 'accent' : ''}">${v.chg >= 0 ? '+' : '−'}${Math.abs(Math.round(v.chg * 100))}%</b>${cur ? '（途中）' : ''}`}</div>
       <div class="vbars">${v.buckets.map(b => `<div class="vb ${b.fut ? 'fut' : ''}"><div class="vz"><i style="height:${b.v ? Math.max(3, b.v / mxB * 80) : 0}px"></i></div><div class="vl">${b.l}</div></div>`).join('')}</div>
@@ -2721,8 +2751,7 @@ function renderVolume(kindSeg) {
     </div>
     ${v.partList.length ? `<div class="sec"><b>部位ごと</b></div><div class="group">${v.partList.map(([p, kg]) => `<div class="row vrow"><span class="vp">${esc(p)}</span>
       <div class="vtrack"><i style="width:${kg / mxP * 100}%"></i></div><span class="kc num">${fmtVol(kg)} kg<em>${(pc => pc == null ? `${Math.round(kg / v.total * 100)}%` : `<b class="${pc >= 0 ? 'accent' : ''}">${pc >= 0 ? '+' : '−'}${Math.abs(Math.round(pc * 100))}%</b> · ${Math.round(kg / v.total * 100)}%`)(v.partChg(p))}</em></span></div>`).join('')}</div>` : ''}
-    ${v.exList.length ? `<div class="sec"><b>種目ごと</b></div><div class="group">${v.exList.slice(0, 8).map(([ex, kg]) => `<div class="row"><span class="grow t">${esc(ex)}</span><span class="kc num">${fmtVol(kg)} kg</span></div>`).join('')}</div>` : ''}
-    <div class="sub" style="margin:8px 4px 0">総重量 ＝ 重量 × 回数 × セット数 の合計。自重の種目（0kg）は含みません。部位ごとの％は前の${un}との比較です。</div>`;
+    ${v.exList.length ? `<div class="sec"><b>種目ごと</b></div><div class="group">${v.exList.slice(0, 8).map(([ex, kg]) => `<div class="row"><span class="grow t">${esc(ex)}</span><span class="kc num">${fmtVol(kg)} kg</span></div>`).join('')}</div>` : ''}`;
 }
 
 /* シェア：総重量 */
@@ -3111,7 +3140,7 @@ document.addEventListener('click', e => {
     case 'restGo': { const sec = Math.round(num($('#rtm').value)) * 60 + Math.round(num($('#rts').value)); closeSheet(); startRest(sec || 60); break; }
     case 'restAdd': if (RT.iv) { RT.end += (+d.v) * 1000; RT.dur = Math.max(1, RT.dur + (+d.v)); tickRest(); } break;
     case 'restStop': stopRest(); break;
-    case 'theme': S.theme = isLight() ? 'dark' : 'light'; save(); applyTheme(); render(); toast(isLight() ? 'ライトモード' : 'ダークモード'); break;
+    case 'theme': { const cur = document.documentElement.dataset.theme, i = THEMES.findIndex(t => t[0] === cur), nx = THEMES[(i + 1) % THEMES.length]; S.theme = nx[0]; save(); applyTheme(); render(); toast(`${nx[1]}にしました`); break; }
     case 'openPlanFromHome': pv = d.id; go('plan'); break;
     case 'calcInfo': calcInfo(); break;
     case 'cdPick': cdo.i = +d.i; updCardio(); break;
@@ -3132,6 +3161,7 @@ document.addEventListener('click', e => {
     case 'saveWeight': saveWeight(); break;
     case 'goWeight': recKind = 'weight'; go('log'); break;
     case 'solver': solverSheet(); break;
+    case 'balInfo': balInfoSheet(); break;
     case 'coach': coachSheet(); break;
     case 'coDone': if (a.type === 'checkbox') { if (a.checked) S.dayDone[d.v] = true; else delete S.dayDone[d.v]; save(); if (cur === 'home' && !$('#sheet').classList.contains('open')) renderHome(); } break;
     case 'coApprove': coApprove(); break;
