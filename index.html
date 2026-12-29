@@ -235,6 +235,7 @@ nav.tb button.on{color:var(--accent)}
 .search input{padding-left:40px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible;padding-top:0}
 .chips button{flex:none;height:32px;padding:0 16px;border-radius:99px;background:var(--s2);font-size:15px;font-weight:500;color:var(--t2)}
 .chips button.on{background:var(--t1);color:var(--on-t1)}
 .pk-list{max-height:52vh;overflow:auto}
@@ -2847,7 +2848,7 @@ function yearGrowthHTML() {
   const mx = Math.max(.01, ...g.parts.map(p => Math.abs(p.pct)));
   return `${g.parts.length ? `<div class="sec"><b>部位の伸び</b><span>1RM</span></div><div class="group">${g.parts.map(p => `<div class="row vrow"><span class="vp">${esc(p.part)}</span>
       <div class="vtrack"><i style="width:${Math.max(0, p.pct) / mx * 100}%"></i></div><span class="kc num"><b class="${p.pct > 0 ? 'accent' : ''}">${pctS(p.pct)}</b></span></div>`).join('')}</div>` : ''}
-    <div class="sec"><b>種目の伸び</b><span>1RM</span></div><div class="group">${g.exs.map(x => `<div class="row"><div class="grow"><div class="t">${esc(x.ex)}</div><div class="s num">${fmtN(r1(x.from))} → ${fmtN(r1(x.to))}kg · ${x.sessions}回</div></div><span class="kc num ${x.gain > .05 ? 'accent' : ''}">${x.gain > .05 ? '+' + fmtN(r1(x.gain)) + 'kg' : '±0'}</span></div>`).join('')}</div>`;
+    ${[...new Set(g.exs.map(x => x.part))].map((p, i) => `<div class="sec"><b>${i ? '' : '種目の伸び · '}${esc(p)}</b>${i ? '' : '<span>1RM</span>'}</div><div class="group">${g.exs.filter(x => x.part === p).map(x => `<div class="row"><div class="grow"><div class="t">${esc(x.ex)}</div><div class="s num">${fmtN(r1(x.from))} → ${fmtN(r1(x.to))}kg · ${x.sessions}回</div></div><span class="kc num ${x.gain > .05 ? 'accent' : ''}">${x.gain > .05 ? '+' + fmtN(r1(x.gain)) + 'kg' : '±0'}</span></div>`).join('')}</div>`).join('')}`;
 }
 
 /* シェア：総重量 */
@@ -2910,13 +2911,26 @@ function sceneYearParts(x, W, H) {
 }
 /* ③ 種目の伸び（多い時は画像を縦に伸ばす） */
 const YEX_RH = 120, YEX_MAX = 12;
-function yearExNeedH() { const n = Math.min(YEX_MAX, yearGrowth(sh.yoff || 0).exs.length); return 784 + Math.max(0, n - 1) * YEX_RH; }
+/* 種目の伸びの絞り込み：all＝全部 / 部位名＝その部位だけ / pick＝選んだ種目だけ（選んだ種目は覚えておく） */
+function yearExList(g) {
+  const f = sh.yf || 'all';
+  if (f === 'pick') { const sel = S.yearPick || []; return g.exs.filter(x => sel.includes(x.ex)); }
+  return f === 'all' ? g.exs : g.exs.filter(x => x.part === f);
+}
+const yearExTag = () => { const f = sh.yf || 'all'; return f === 'all' ? 'BY EXERCISE' : f === 'pick' ? 'SELECTED' : (PART_EN[f] || f); };
+function yearFilterUI() {
+  const g = yearGrowth(sh.yoff || 0), parts = [...new Set(g.exs.map(x => x.part))], f = sh.yf || 'all', sel = S.yearPick || [];
+  return `<div class="chips" id="yfChips">${[['all', 'すべて'], ['pick', '選ぶ'], ...parts.map(p => [p, p])].map(([v, n]) => `<button class="${f === v ? 'on' : ''}" data-act="yf" data-v="${esc(v)}">${esc(n)}</button>`).join('')}</div>
+    ${f === 'pick' ? `<div class="chips wrap" id="yfPick">${g.exs.map(x => `<button class="${sel.includes(x.ex) ? 'on' : ''}" data-act="yfPick" data-v="${esc(x.ex)}">${esc(x.ex)}</button>`).join('')}</div>` : ''}`;
+}
+function yearExNeedH() { const n = Math.min(YEX_MAX, yearExList(yearGrowth(sh.yoff || 0)).length); return 784 + Math.max(0, n - 1) * YEX_RH; }
 function sceneYearEx(x, W, H) {
-  const g = yearGrowth(sh.yoff || 0), yB = Y_STATS(H), CW = W - M * 2;
-  const tot = g.exs.reduce((a, e) => a + Math.max(0, e.gain), 0);
-  stats(x, W, [{ l: 'EXERCISES', v: String(g.exs.length) }, { l: 'NEW RECORDS', v: String(g.prs), c: g.prs ? C.acc : C.w }, { l: 'TOTAL GAIN', v: `+${fmtN(r1(tot))}`, u: 'KG', c: C.acc }], yB);
+  const g = yearGrowth(sh.yoff || 0), yB = Y_STATS(H), CW = W - M * 2, list = yearExList(g);
+  const tot = list.reduce((a, e) => a + Math.max(0, e.gain), 0), prs = list.reduce((a, e) => a + e.prs, 0);
+  stats(x, W, [{ l: 'EXERCISES', v: String(list.length) }, { l: 'NEW RECORDS', v: String(prs), c: prs ? C.acc : C.w }, { l: 'TOTAL GAIN', v: `+${fmtN(r1(tot))}`, u: 'KG', c: C.acc }], yB);
   const y = yB - 104; rule(x, W, y);
-  const show = g.exs.slice(0, g.exs.length > YEX_MAX ? YEX_MAX - 1 : YEX_MAX), more = g.exs.length - show.length;
+  const show = list.slice(0, list.length > YEX_MAX ? YEX_MAX - 1 : YEX_MAX), more = list.length - show.length;
+  if (!list.length) T(x, sh.yf === 'pick' ? '種目を選んでください' : '記録がありません', M, y - 48, IMG.body, { w: 600, c: C.dim });
   let yy = y - 40 - (show.length - 1) * YEX_RH - (more ? 56 : 0);
   const topRows = yy - 112;
   show.forEach(e => {
@@ -2933,7 +2947,7 @@ function sceneYearEx(x, W, H) {
   });
   if (more) T(x, `ほか ${more} 種目`, M, y - 40, IMG.body, { w: 600, c: C.dim });
   T(x, 'PROGRESS', M - 4, topRows - 32, IMG.display, { w: 800 });
-  const lY = topRows - 32 - IMG.display * .74 - 48; label(x, `YEAR ${g.year} · BY EXERCISE`, lY);
+  const lY = topRows - 32 - IMG.display * .74 - 48; label(x, `YEAR ${g.year} · ${yearExTag()}`, lY);
   return lY - 32;
 }
 
@@ -3113,7 +3127,7 @@ async function shareShow(kind, arg) {
     ${kind === 'train' ? `<div style="margin-top:8px">${seg('shts', [['simple', '要点だけ'], ['detail', '全セット']], sh.tstyle)}</div>` : ''}
     ${kind === 'month' ? `<div style="margin-top:8px">${seg('shmo', [['0', '今月'], ['-1', '先月']], String(sh.voff))}</div>` : ''}
     ${kind === 'volume' ? `<div style="margin-top:8px">${seg('shvu', [['week', '今週'], ['month', '今月'], ['lastm', '先月']], sh.voff === -1 ? 'lastm' : sh.vunit)}</div>` : ''}
-    ${kind === 'year' ? `<div style="margin-top:8px">${seg('shyk', [['vol', '総重量'], ['part', '部位の伸び'], ['ex', '種目の伸び']], sh.yk)}</div>` : ''}
+    ${kind === 'year' ? `<div style="margin-top:8px">${seg('shyk', [['vol', '総重量'], ['part', '部位の伸び'], ['ex', '種目の伸び']], sh.yk)}</div><div id="yfBox">${sh.yk === 'ex' ? yearFilterUI() : ''}</div>` : ''}
     ${kind === 'weight' ? `<div style="margin-top:8px">${seg('shwr', [['1m', '1か月'], ['3m', '3か月'], ['all', '全期間']], sh.wrange)}</div>` : ''}
     <div id="shPR"></div>
     <div class="shotwrap" id="shotWrap"><img class="shot" id="shotImg" alt="シェア用画像"></div>
@@ -3191,7 +3205,7 @@ document.addEventListener('click', e => {
     if (name === 'shratio') { sh.ratio = v; renderShot(); }
     if (name === 'shts') { sh.tstyle = v; renderShot(); }
     if (name === 'shmo') { sh.voff = +v; renderShot(); }
-    if (name === 'shyk') { sh.yk = v; renderShot(); }
+    if (name === 'shyk') { sh.yk = v; $('#yfBox').innerHTML = v === 'ex' ? yearFilterUI() : ''; renderShot(); }
     if (name === 'fslot') { fs.slot = v; if (fs.item) updFood(); }
     if (name === 'cslot') $('#panel').dataset.slot = v;
     if (name === 'mslot') { const m = mealsToday().find(x => x.id === $('#panel').dataset.mid); if (m) { m.slot = v; save(); renderHome(); } }
@@ -3356,6 +3370,8 @@ document.addEventListener('click', e => {
     case 'goWeight': recKind = 'weight'; go('log'); break;
     case 'solver': solverSheet(); break;
     case 'balInfo': balInfoSheet(); break;
+    case 'yf': sh.yf = a.dataset.v; if (sh.yf === 'pick' && !(S.yearPick || []).length) S.yearPick = yearGrowth(sh.yoff || 0).exs.slice(0, 5).map(x => x.ex); $('#yfBox').innerHTML = yearFilterUI(); renderShot(); break;
+    case 'yfPick': { const sel = new Set(S.yearPick || []), n = a.dataset.v; sel.has(n) ? sel.delete(n) : sel.add(n); S.yearPick = [...sel]; save(); a.classList.toggle('on'); renderShot(); break; }
     case 'coach': coachSheet(); break;
     case 'coDone': if (a.type === 'checkbox') { if (a.checked) S.dayDone[d.v] = true; else delete S.dayDone[d.v]; save(); if (cur === 'home' && !$('#sheet').classList.contains('open')) renderHome(); } break;
     case 'coApprove': coApprove(); break;
