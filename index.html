@@ -2406,7 +2406,7 @@ const titleLH = z => z + 8;                         // 見出しの行送り（8
 const titleH = t => t.z * .74 + (t.lines.length - 1) * titleLH(t.z);
 function trainNeedH(W) {                               // 全部を入れるのに必要な高さ
   const { rows } = trainRows(sh.date);
-  const t = titleSpec(document.createElement('canvas').getContext('2d'), rows, W - M * 2);
+  const t = titleSpec(PROBE(), rows, W - M * 2);
   return 576 + rows.reduce((a, r) => a + blockH(r), 0) + titleH(t);
 }
 /* その日のメニュー：何を・どれだけ やったかを主役に */
@@ -2882,7 +2882,7 @@ function sceneYearVol(x, W, H) {
   v.buckets.forEach((b, i) => { const bx = M + i * (bw + gap), h = b.v ? Math.max(8, b.v / mx * GH) : 0;
     x.fillStyle = C.faint; x.fillRect(bx, gy - GH, bw, GH);
     x.fillStyle = i === best && b.v ? C.acc : C.w; if (h) x.fillRect(bx, gy - h, bw, h);
-    T(x, 'JFMAMJJASOND'[i], bx + bw / 2, gy + 40, IMG.cap, { w: 700, c: i === best && b.v ? C.w : C.dim, a: 'center' }); });
+    T(x, String(i + 1), bx + bw / 2, gy + 40, IMG.cap, { w: 700, c: i === best && b.v ? C.w : C.dim, a: 'center' }); });
   const hz = fitSize(x, fmtVol(v.total), IMG.hero, CW, 800, IMG.display);
   const top = hero(x, fmtVol(v.total), '', gy - GH - 72, hz);
   T(x, 'TOTAL VOLUME · KG', M, top - 40, IMG.cap, { w: 700, ls: 4, c: C.dim });
@@ -3057,11 +3057,16 @@ function sceneWeight(x, W, H) {
   label(x, `BODY WEIGHT · ${({ cut: 'CUT', maint: 'MAINTAIN', bulk: 'BULK' })[S.mode]}`, top - 48); return top - 80;
 }
 
-function renderShot() {
+/* キャンバスは使い回す（iPhoneはキャンバスの合計メモリに上限があり、タップのたびに作ると重くなる） */
+let SHOT_CV = null, PROBE_X = null;
+const PROBE = () => PROBE_X || (PROBE_X = document.createElement('canvas').getContext('2d'));
+/* 連続タップは1回の描画にまとめる */
+function renderShot() { if (sh.raf) return; sh.raf = requestAnimationFrame(() => { sh.raf = 0; drawShot(); }); }
+function drawShot() {
   C = SH_PAL[sh.style] || PAL_DARK;
   const W = 1080, H0 = sh.ratio === 'story' ? 1920 : 1350;
   const H = sh.kind === 'year' && sh.yk === 'ex' ? Math.max(H0, yearExNeedH()) : sh.kind === 'train' && sh.tstyle === 'simple' ? Math.max(H0, simpleNeedH()) : sh.kind === 'train' ? Math.max(H0, Math.ceil((trainNeedH(W) + (solidBg() ? 64 : 0)) / 8) * 8) : H0;
-  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const c = SHOT_CV || (SHOT_CV = document.createElement('canvas')); c.width = W; c.height = H;
   const x = c.getContext('2d');
   paintBg(x, W, H);
   if (!solidBg()) { x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 16; }
@@ -3069,16 +3074,17 @@ function renderShot() {
   const scene = xx => sh.kind === 'year' ? (sh.yk === 'part' ? sceneYearParts(xx, W, H) : sh.yk === 'ex' ? sceneYearEx(xx, W, H) : sceneYearVol(xx, W, H)) : sh.kind === 'train' ? (sh.tstyle === 'simple' ? sceneTrainSimple(xx, W, H) : sceneTrain(xx, W, H)) : sh.kind === 'month' ? sceneMonth(xx, W, H) : sh.kind === 'balance' ? sceneBalance(xx, W, H) : sh.kind === 'plan' ? scenePlan(xx, W, H, findPlan(sh.arg)) : sh.kind === 'weight' ? sceneWeight(xx, W, H) : sh.kind === 'walk' ? sceneWalk(xx, W, H) : sh.kind === 'volume' ? sceneVolume(xx, W, H) : scenePR(xx, W, H, sh.arg);
   if (solidBg()) {
     // 黒・白背景：内容ブロックをやや上寄りの中央へ（8pxに丸める）
-    const probe = document.createElement('canvas').getContext('2d');
+    const probe = PROBE();
     const top = scene(probe), blockH = Y_STATS(H) - top;
     const areaTop = 176, areaBot = H - 152, want = Math.round((areaTop + Math.max(0, areaBot - areaTop - blockH) * 0.42) / 8) * 8;
     x.save(); x.translate(0, Math.min(0, want - top)); scene(x); x.restore();
     rule(x, W, H - 120);
     T(x, '#WorkoutPlanner', W - M, H - 64, IMG.cap, { w: 600, c: C.dim, a: 'right' });
   } else scene(x);
-  sh.blob = null; c.toBlob(b => sh.blob = b, 'image/png');
+  sh.blob = null; const seq = sh.seq = (sh.seq || 0) + 1;
+  // PNGへの書き出しは1回だけ（以前は toBlob と toDataURL の2回）。プレビューも同じデータを使う
+  c.toBlob(b => { if (seq !== sh.seq || !b) return; sh.blob = b; const img = $('#shotImg'); if (!img) return; if (sh.url) URL.revokeObjectURL(sh.url); sh.url = URL.createObjectURL(b); img.src = sh.url; }, 'image/png');
   sh.name = sh.kind === 'year' ? `workout-${volRange('year', sh.yoff || 0).s.slice(0, 4)}-${sh.yk}.png` : `workout-${sh.kind}-${sh.date || today()}.png`;
-  const img = $('#shotImg'); if (img) img.src = c.toDataURL('image/png');
   if ($('#shPR')) {
     const pr = sh.kind === 'train' ? trainRows(sh.date).rows.filter(r => r.pr) : [];
     $('#shPR').innerHTML = pr.length ? `<button class="prban" data-act="shPR"><span class="pill a">PR</span><span class="grow">${esc(pr[0].n)} の1RMを更新。<br>1RM更新の画像にする</span>${I.chev}</button>` : '';
