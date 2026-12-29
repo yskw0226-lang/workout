@@ -1178,6 +1178,14 @@ if ((S.v || 0) < 11) {   // v11：フェーズ（登録内容：カット① →
   }
   S.v = 11; save();
 }
+if ((S.v || 0) < 12) {   // v12：フェーズの目標ペースを変えても目標カロリーに反映されていなかった分を、一度だけ反映（カット①の既定 −0.4kg/週 との差）
+  const P = S.phases.find(p => p.id === S.coach.phaseId);
+  if (P && P.id === 'ph-cut1' && Math.abs(P.pace - (-.4)) >= .05 && S.targets) {
+    const prev = S.targets.kcal, kcal = Math.max(r10(bmrOf(S.body)), r10(prev + (P.pace + .4) * 7200 / 7));
+    if (kcal !== prev) { S.targets = { ...S.targets, kcal, c: Math.max(0, Math.round((kcal - S.targets.p * 4 - S.targets.f * 9) / 4)) }; setTimeout(() => toast(`目標ペース 週${P.pace}kg に合わせて、目標を ${prev.toLocaleString()} → ${kcal.toLocaleString()}kcal にしました`), 800); }
+  }
+  S.v = 12; save();
+}
 const EB = () => (S.eatBack == null ? .5 : +S.eatBack);
 /* 外観：'dark' | 'light' | 'auto'（端末の設定に合わせる） */
 const mqLight = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
@@ -2309,8 +2317,8 @@ function tutFinish(apply) {
 const DISP = '"Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif';
 const PAL_DARK = { w: '#ffffff', dim: 'rgba(255,255,255,0.6)', faint: 'rgba(255,255,255,0.2)', rule: 'rgba(255,255,255,0.12)', acc: '#0A84FF' };
 const PAL_LIGHT = { w: '#111114', dim: 'rgba(17,17,20,0.5)', faint: 'rgba(17,17,20,0.16)', rule: 'rgba(17,17,20,0.08)', acc: '#007AFF' };
-const PAL_BLUE = { bg: '#0B1220', w: '#EEF3FF', dim: 'rgba(220,230,255,0.62)', faint: 'rgba(220,230,255,0.2)', rule: 'rgba(220,230,255,0.12)', acc: '#7DB2FF' };
-const PAL_RED = { bg: '#160B0E', w: '#FFF1F2', dim: 'rgba(255,225,230,0.62)', faint: 'rgba(255,225,230,0.2)', rule: 'rgba(255,225,230,0.12)', acc: '#FF8A94' };
+const PAL_BLUE = { bg: '#0B1220', w: '#EEF3FF', dim: 'rgba(220,230,255,0.62)', faint: 'rgba(220,230,255,0.2)', rule: 'rgba(220,230,255,0.12)', acc: '#7DB2FF', on: '#0B1220' };
+const PAL_RED = { bg: '#160B0E', w: '#FFF1F2', dim: 'rgba(255,225,230,0.62)', faint: 'rgba(255,225,230,0.2)', rule: 'rgba(255,225,230,0.12)', acc: '#FF8A94', on: '#160B0E' };
 const SH_PAL = { white: PAL_LIGHT, blue: PAL_BLUE, red: PAL_RED };
 let C = PAL_DARK;
 const SOLID = ['black', 'white', 'blue', 'red'];
@@ -2438,7 +2446,7 @@ function pill(x, s, right, y, size = IMG.cap) {      // 高さ40・左右の余�
   const tw = x.measureText(s).width, ph = 40, pw = tw + 32, lx = right - pw, ty = y - 28, r = ph / 2;
   x.beginPath(); x.moveTo(lx + r, ty); x.lineTo(lx + pw - r, ty); x.arc(lx + pw - r, ty + r, r, -Math.PI / 2, Math.PI / 2); x.lineTo(lx + r, ty + ph); x.arc(lx + r, ty + r, r, Math.PI / 2, Math.PI * 1.5); x.closePath();
   x.fillStyle = C.acc; x.fill();
-  x.fillStyle = '#ffffff'; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillText(s, lx + 16, y);
+  x.fillStyle = C.on || '#ffffff'; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillText(s, lx + 16, y);
   if ('letterSpacing' in x) x.letterSpacing = '0px';
   return pw;
 }
@@ -2740,9 +2748,25 @@ function phaseEditSheet(id) {
 function phaseSave(id) {
   const v = { name: $('#phn').value.trim() || '新しいフェーズ', type: $('#panel').dataset.phtype || 'cut', start: $('#phs').value || today(), end: $('#phe').value || '', pace: r1(num($('#php').value) * 100) / 100 };
   v.pace = Math.round(num($('#php').value) * 100) / 100;
-  if (id) Object.assign(S.phases.find(p => p.id === id), v); else S.phases.push({ id: uid(), targets: null, ...v });
+  const cur = id ? S.phases.find(p => p.id === id) : null, oldPace = cur ? cur.pace : null;
+  if (id) Object.assign(cur, v); else S.phases.push({ id: uid(), targets: null, ...v });
   S.phases.sort((a, b) => a.start < b.start ? -1 : 1);
-  if (id && id === S.coach.phaseId) S.mode = PH_MODE[v.type];
+  let msg = '';
+  if (id && id === S.coach.phaseId) {
+    S.mode = PH_MODE[v.type];
+    // 今のフェーズの目標ペースを変えたら、その差の分だけ目標カロリーもすぐ変える（脂肪1kg＝7,200kcal）
+    if (oldPace != null && v.pace !== oldPace) {
+      const prev = { ...S.targets }, bw = S.body.bw, floor = r10(bmrOf(S.body));
+      const kcal = Math.max(floor, r10(prev.kcal + (v.pace - oldPace) * CO.KCAL_PER_KG / 7));
+      if (kcal !== prev.kcal) {
+        S.targets = { ...prev, kcal, c: Math.max(0, Math.round((kcal - prev.p * 4 - prev.f * 9) / 4)) };   // たんぱく質・脂質はそのまま、差は炭水化物で調整
+        msg = `目標を ${prev.kcal.toLocaleString()} → ${kcal.toLocaleString()}kcal にしました`;
+        save(); coachSheet(); render();
+        toast(msg, () => { S.targets = prev; save(); render(); coachSheet(); });
+        return;
+      }
+    }
+  }
   save(); coachSheet();
 }
 
@@ -2754,6 +2778,7 @@ const volOf = l => (+l.w || 0) * (+l.r || 0) * (+l.sets || 1);
 function volRange(unit, off) {
   const td = parseKey(today());
   if (unit === 'week') { const s = addDays(monday(today()), off * 7); return { s, e: addDays(s, 6) }; }
+  if (unit === 'year') { const y = td.getFullYear() + off; return { s: `${y}-01-01`, e: `${y}-12-31` }; }
   const a = new Date(td.getFullYear(), td.getMonth() + off, 1), b = new Date(td.getFullYear(), td.getMonth() + off + 1, 0);
   return { s: key(a), e: key(b) };
 }
@@ -2769,23 +2794,44 @@ function volStats(unit, off) {
   // 期間内の内訳：週なら日ごと、月なら週ごと
   const buckets = [];
   if (unit === 'week') for (let i = 0; i < 7; i++) { const k = addDays(s, i); buckets.push({ l: ['月', '火', '水', '木', '金', '土', '日'][i], v: logs.filter(x => x.date === k).reduce((a, x) => a + volOf(x), 0), fut: k > today() }); }
+  else if (unit === 'year') for (let m = 0; m < 12; m++) { const y = +s.slice(0, 4), a = key(new Date(y, m, 1)), b = key(new Date(y, m + 1, 0)); buckets.push({ l: String(m + 1), v: logs.filter(x => x.date >= a && x.date <= b).reduce((t, x) => t + volOf(x), 0), fut: a > today() }); }
   else { let k = monday(s); while (k <= e) { const k2 = addDays(k, 6), d = parseKey(k < s ? s : k); buckets.push({ l: `${d.getMonth() + 1}/${d.getDate()}〜`, v: logs.filter(x => x.date >= k && x.date <= k2).reduce((a, x) => a + volOf(x), 0), fut: k > today() }); k = addDays(k, 7); } }
   const partChg = p => prevParts[p] > 0 ? (parts[p] - prevParts[p]) / prevParts[p] : null;   // 部位ごとの前の期間との差
   return { s, e, total, prev, partList, exList, buckets, partChg, days: new Set(logs.map(l => l.date)).size, sets: logs.reduce((a, l) => a + (+l.sets || 1), 0), chg: prev > 0 ? (total - prev) / prev : null };
 }
 const volLabel = (v, unit) => { const d = parseKey(v.s), f = k => { const x = parseKey(k); return `${x.getMonth() + 1}/${x.getDate()}`; };
-  return unit === 'week' ? `${f(v.s)} 〜 ${f(v.e)}` : `${d.getFullYear()}年${d.getMonth() + 1}月`; };
+  return unit === 'week' ? `${f(v.s)} 〜 ${f(v.e)}` : unit === 'year' ? `${d.getFullYear()}年` : `${d.getFullYear()}年${d.getMonth() + 1}月`; };
 const fmtVol = v => Math.round(v).toLocaleString();
+/* 1年の伸び：種目ごとに「年はじめ（前の年までのベスト、なければその年の最初の日）」→「その年のベスト」の推定1RM。部位はその平均の伸び率 */
+function yearGrowth(off = 0) {
+  const { s, e } = volRange('year', off), e1 = l => l.e1 || e1rm(l.w, l.r), inY = l => l.date >= s && l.date <= e;
+  const exs = [];
+  new Set(S.logs.filter(inY).map(l => l.ex)).forEach(ex => {
+    const ls = S.logs.filter(l => l.ex === ex && l.w > 0), yl = ls.filter(inY); if (!yl.length) return;
+    const days = [...new Set(yl.map(l => l.date))].sort(), pre = ls.filter(l => l.date < s);
+    const from = pre.length ? Math.max(...pre.map(e1)) : Math.max(...yl.filter(l => l.date === days[0]).map(e1));
+    const to = Math.max(from, ...yl.map(e1));
+    const wFrom = pre.length ? Math.max(...pre.map(l => +l.w)) : Math.max(...yl.filter(l => l.date === days[0]).map(l => +l.w)), wTo = Math.max(wFrom, ...yl.map(l => +l.w));
+    let run = pre.length ? from : 0, prs = 0;
+    days.forEach(k => { const m = Math.max(...yl.filter(l => l.date === k).map(e1)); if (run > 0 && m > run + .05) prs++; run = Math.max(run, m); });
+    exs.push({ ex, part: partOf(ex), from, to, gain: to - from, pct: from > 0 ? (to - from) / from : 0, wFrom, wTo, sessions: days.length, prs });
+  });
+  exs.sort((a, b) => b.gain - a.gain || b.sessions - a.sessions);
+  const byP = {}; exs.filter(x => x.sessions >= 2).forEach(x => (byP[x.part] = byP[x.part] || []).push(x));
+  const parts = Object.entries(byP).map(([p, xs]) => ({ part: p, pct: xs.reduce((a, x) => a + x.pct, 0) / xs.length, n: xs.length, best: xs[0] })).sort((a, b) => b.pct - a.pct);
+  return { s, e, year: +s.slice(0, 4), exs, parts, prs: exs.reduce((a, x) => a + x.prs, 0) };
+}
+const pctS = v => `${v >= 0 ? '+' : '−'}${Math.abs(Math.round(v * 100))}%`;
 function renderVolume(kindSeg) {
-  const v = volStats(volUnit, volOff), cur = volOff === 0, un = volUnit === 'week' ? '週' : '月';
+  const v = volStats(volUnit, volOff), cur = volOff === 0, un = volUnit === 'week' ? '週' : volUnit === 'year' ? '年' : '月';
   const mxP = Math.max(1, ...v.partList.map(p => p[1])), mxB = Math.max(1, ...v.buckets.map(b => b.v));
   $('#tab-log').innerHTML = header('記録') + kindSeg + `
-    <div style="margin-bottom:12px">${seg('vunit', [['week', '週ごと'], ['month', '月ごと']], volUnit)}</div>
+    <div style="margin-bottom:12px">${seg('vunit', [['week', '週'], ['month', '月'], ['year', '年']], volUnit)}</div>
     <div class="card">
       <div class="wknav" style="margin-top:0"><button class="icon-btn sm" data-act="volNav" data-v="-1" aria-label="前へ">${I.left}</button>
-        <span class="num">${volLabel(v, volUnit)}${cur ? (volUnit === 'week' ? ' · 今週' : ' · 今月') : ''}</span>
+        <span class="num">${volLabel(v, volUnit)}${cur ? (volUnit === 'week' ? ' · 今週' : volUnit === 'year' ? ' · 今年' : ' · 今月') : ''}</span>
         <button class="icon-btn sm flip" data-act="volNav" data-v="1" aria-label="次へ" ${cur ? 'disabled' : ''}>${I.left}</button></div>
-      <div class="card-top" style="margin-top:16px"><span class="lbl">総重量</span>${v.total > 0 ? `<span style="display:flex;gap:12px">${volUnit === 'month' ? `<button class="icon-btn sm" aria-label="シェア" data-act="share" data-v="month">${I.share}月間ハイライト</button>` : ''}<button class="icon-btn sm" aria-label="シェア" data-act="share" data-v="volume">${I.share}</button></span>` : ''}</div>
+      <div class="card-top" style="margin-top:16px"><span class="lbl">総重量</span>${v.total > 0 ? `<span style="display:flex;gap:12px">${volUnit === 'month' ? `<button class="icon-btn sm" aria-label="シェア" data-act="share" data-v="month">${I.share}月間ハイライト</button>` : ''}<button class="icon-btn sm" aria-label="シェア" data-act="share" data-v="${volUnit === 'year' ? 'year' : 'volume'}">${I.share}</button></span>` : ''}</div>
       <div class="hero" style="margin-top:4px">${fmtVol(v.total)}<small>kg</small></div>
       <div class="goalline">${v.chg == null ? (v.total ? `前の${un}の記録なし` : 'この期間の筋トレ記録はありません') : `前の${un}より <b class="${v.chg >= 0 ? 'accent' : ''}">${v.chg >= 0 ? '+' : '−'}${Math.abs(Math.round(v.chg * 100))}%</b>${cur ? '（途中）' : ''}`}</div>
       <div class="vbars">${v.buckets.map(b => `<div class="vb ${b.fut ? 'fut' : ''}"><div class="vz"><i style="height:${b.v ? Math.max(3, b.v / mxB * 80) : 0}px"></i></div><div class="vl">${b.l}</div></div>`).join('')}</div>
@@ -2793,7 +2839,15 @@ function renderVolume(kindSeg) {
     </div>
     ${v.partList.length ? `<div class="sec"><b>部位ごと</b></div><div class="group">${v.partList.map(([p, kg]) => `<div class="row vrow"><span class="vp">${esc(p)}</span>
       <div class="vtrack"><i style="width:${kg / mxP * 100}%"></i></div><span class="kc num">${fmtVol(kg)} kg<em>${(pc => pc == null ? `${Math.round(kg / v.total * 100)}%` : `<b class="${pc >= 0 ? 'accent' : ''}">${pc >= 0 ? '+' : '−'}${Math.abs(Math.round(pc * 100))}%</b> · ${Math.round(kg / v.total * 100)}%`)(v.partChg(p))}</em></span></div>`).join('')}</div>` : ''}
-    ${v.exList.length ? `<div class="sec"><b>種目ごと</b></div><div class="group">${v.exList.slice(0, 8).map(([ex, kg]) => `<div class="row"><span class="grow t">${esc(ex)}</span><span class="kc num">${fmtVol(kg)} kg</span></div>`).join('')}</div>` : ''}`;
+    ${volUnit === 'year' ? yearGrowthHTML() : v.exList.length ? `<div class="sec"><b>種目ごと</b></div><div class="group">${v.exList.slice(0, 8).map(([ex, kg]) => `<div class="row"><span class="grow t">${esc(ex)}</span><span class="kc num">${fmtVol(kg)} kg</span></div>`).join('')}</div>` : ''}`;
+}
+/* 年ごと：部位と種目の伸び（推定1RM） */
+function yearGrowthHTML() {
+  const g = yearGrowth(volOff); if (!g.exs.length) return '';
+  const mx = Math.max(.01, ...g.parts.map(p => Math.abs(p.pct)));
+  return `${g.parts.length ? `<div class="sec"><b>部位の伸び</b><span>1RM</span></div><div class="group">${g.parts.map(p => `<div class="row vrow"><span class="vp">${esc(p.part)}</span>
+      <div class="vtrack"><i style="width:${Math.max(0, p.pct) / mx * 100}%"></i></div><span class="kc num"><b class="${p.pct > 0 ? 'accent' : ''}">${pctS(p.pct)}</b></span></div>`).join('')}</div>` : ''}
+    <div class="sec"><b>種目の伸び</b><span>1RM</span></div><div class="group">${g.exs.map(x => `<div class="row"><div class="grow"><div class="t">${esc(x.ex)}</div><div class="s num">${fmtN(r1(x.from))} → ${fmtN(r1(x.to))}kg · ${x.sessions}回</div></div><span class="kc num ${x.gain > .05 ? 'accent' : ''}">${x.gain > .05 ? '+' + fmtN(r1(x.gain)) + 'kg' : '±0'}</span></div>`).join('')}</div>`;
 }
 
 /* シェア：総重量 */
@@ -2817,6 +2871,70 @@ function sceneVolume(x, W, H) {
   const top = hero(x, fmtVol(v.total), '', topParts - 48, hz);
   T(x, 'TOTAL VOLUME · KG', M, top - 40, IMG.cap, { w: 700, ls: 4, c: C.dim });
   label(x, pl, top - 96); return top - 128;
+}
+
+/* シェア：1年のまとめ ① 総重量（月ごとの棒） */
+function sceneYearVol(x, W, H) {
+  const off = sh.yoff || 0, v = volStats('year', off), g = yearGrowth(off), yB = Y_STATS(H), CW = W - M * 2;
+  stats(x, W, [{ l: 'DAYS', v: String(v.days) }, { l: 'SETS', v: fmtK(v.sets) }, { l: 'NEW RECORDS', v: String(g.prs), c: g.prs ? C.acc : C.w }], yB);
+  const y = yB - 104; rule(x, W, y);
+  const GH = 240, gy = y - 72, gap = 16, bw = (CW - gap * 11) / 12, mx = Math.max(1, ...v.buckets.map(b => b.v)), best = v.buckets.reduce((a, b, i) => b.v > v.buckets[a].v ? i : a, 0);
+  v.buckets.forEach((b, i) => { const bx = M + i * (bw + gap), h = b.v ? Math.max(8, b.v / mx * GH) : 0;
+    x.fillStyle = C.faint; x.fillRect(bx, gy - GH, bw, GH);
+    x.fillStyle = i === best && b.v ? C.acc : C.w; if (h) x.fillRect(bx, gy - h, bw, h);
+    T(x, 'JFMAMJJASOND'[i], bx + bw / 2, gy + 40, IMG.cap, { w: 700, c: i === best && b.v ? C.w : C.dim, a: 'center' }); });
+  const hz = fitSize(x, fmtVol(v.total), IMG.hero, CW, 800, IMG.display);
+  const top = hero(x, fmtVol(v.total), '', gy - GH - 72, hz);
+  T(x, 'TOTAL VOLUME · KG', M, top - 40, IMG.cap, { w: 700, ls: 4, c: C.dim });
+  label(x, `YEAR ${g.year}`, top - 96); return top - 128;
+}
+/* ② 部位の伸び（推定1RMの平均の伸び率） */
+function sceneYearParts(x, W, H) {
+  const g = yearGrowth(sh.yoff || 0), yB = Y_STATS(H), CW = W - M * 2, best = g.exs[0];
+  stats(x, W, [{ l: 'EXERCISES', v: String(g.exs.length) }, { l: 'NEW RECORDS', v: String(g.prs), c: g.prs ? C.acc : C.w }, { l: 'BEST LIFT', v: best && best.gain > .05 ? `+${fmtN(r1(best.gain))}` : '—', u: best && best.gain > .05 ? 'KG' : '', c: C.acc }], yB);
+  const y = yB - 104; rule(x, W, y);
+  const parts = g.parts.slice(0, 6), mx = Math.max(.01, ...parts.map(p => Math.max(0, p.pct))), RH = 112;
+  let yy = y - 48 - (parts.length - 1) * RH;
+  const topRows = yy - 72;
+  parts.forEach(p => {
+    T(x, PART_EN[p.part] || p.part, M, yy - 32, IMG.cap, { w: 700, ls: 4, c: C.dim });
+    T(x, pctS(p.pct), W - M, yy - 24, IMG.sub, { w: 800, c: p.pct > 0 ? C.acc : C.w, a: 'right' });
+    x.fillStyle = C.faint; x.fillRect(M, yy - 8, CW - 200, 8);
+    x.fillStyle = C.acc; x.fillRect(M, yy - 8, Math.max(8, (CW - 200) * Math.max(0, p.pct) / mx), 8);
+    yy += RH;
+  });
+  if (!parts.length) T(x, '2回以上やった種目がまだありません', M, y - 48, IMG.body, { w: 600, c: C.dim });
+  T(x, 'STRENGTH', M - 4, topRows - 32, IMG.display, { w: 800 });
+  const lY = topRows - 32 - IMG.display * .74 - 48; label(x, `YEAR ${g.year} · 1RM GAIN`, lY);
+  return lY - 32;
+}
+/* ③ 種目の伸び（多い時は画像を縦に伸ばす） */
+const YEX_RH = 120, YEX_MAX = 12;
+function yearExNeedH() { const n = Math.min(YEX_MAX, yearGrowth(sh.yoff || 0).exs.length); return 784 + Math.max(0, n - 1) * YEX_RH; }
+function sceneYearEx(x, W, H) {
+  const g = yearGrowth(sh.yoff || 0), yB = Y_STATS(H), CW = W - M * 2;
+  const tot = g.exs.reduce((a, e) => a + Math.max(0, e.gain), 0);
+  stats(x, W, [{ l: 'EXERCISES', v: String(g.exs.length) }, { l: 'NEW RECORDS', v: String(g.prs), c: g.prs ? C.acc : C.w }, { l: 'TOTAL GAIN', v: `+${fmtN(r1(tot))}`, u: 'KG', c: C.acc }], yB);
+  const y = yB - 104; rule(x, W, y);
+  const show = g.exs.slice(0, g.exs.length > YEX_MAX ? YEX_MAX - 1 : YEX_MAX), more = g.exs.length - show.length;
+  let yy = y - 40 - (show.length - 1) * YEX_RH - (more ? 56 : 0);
+  const topRows = yy - 112;
+  show.forEach(e => {
+    const up = e.gain > .05;
+    const gw = up ? pill(x, `+${fmtN(r1(e.gain))}kg`, W - M, yy - 56) + 16 : 0;
+    T(x, e.ex, M, yy - 56, IMG.body, { w: 600, c: C.dim, max: CW - gw - 8 });
+    let px = M; px += T(x, 'RM', px, yy, IMG.cap, { w: 700, ls: 2, c: C.dim }) + 16;
+    px += T(x, fmtN(r1(e.from)), px, yy, IMG.sub, { w: 700, c: C.dim }) + 16;
+    px += T(x, '→', px, yy, IMG.body, { w: 600, c: C.dim }) + 16;
+    px += T(x, fmtN(r1(e.to)), px, yy, IMG.sub, { w: 800, c: up ? C.w : C.dim }) + 8;
+    T(x, 'kg', px, yy, IMG.cap, { w: 600, c: C.dim });
+    if (up) T(x, pctS(e.pct), W - M, yy, IMG.body, { w: 700, c: C.dim, a: 'right' });
+    yy += YEX_RH;
+  });
+  if (more) T(x, `ほか ${more} 種目`, M, y - 40, IMG.body, { w: 600, c: C.dim });
+  T(x, 'PROGRESS', M - 4, topRows - 32, IMG.display, { w: 800 });
+  const lY = topRows - 32 - IMG.display * .74 - 48; label(x, `YEAR ${g.year} · BY EXERCISE`, lY);
+  return lY - 32;
 }
 
 /* シェア：トレーニング（要点だけ）。各種目のベストセットを大きく、PRをラベルで。タイムラインの小さい表示でも読めるように */
@@ -2942,13 +3060,13 @@ function sceneWeight(x, W, H) {
 function renderShot() {
   C = SH_PAL[sh.style] || PAL_DARK;
   const W = 1080, H0 = sh.ratio === 'story' ? 1920 : 1350;
-  const H = sh.kind === 'train' && sh.tstyle === 'simple' ? Math.max(H0, simpleNeedH()) : sh.kind === 'train' ? Math.max(H0, Math.ceil((trainNeedH(W) + (solidBg() ? 64 : 0)) / 8) * 8) : H0;
+  const H = sh.kind === 'year' && sh.yk === 'ex' ? Math.max(H0, yearExNeedH()) : sh.kind === 'train' && sh.tstyle === 'simple' ? Math.max(H0, simpleNeedH()) : sh.kind === 'train' ? Math.max(H0, Math.ceil((trainNeedH(W) + (solidBg() ? 64 : 0)) / 8) * 8) : H0;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
   paintBg(x, W, H);
   if (!solidBg()) { x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 16; }
   chrome(x, W);
-  const scene = xx => sh.kind === 'train' ? (sh.tstyle === 'simple' ? sceneTrainSimple(xx, W, H) : sceneTrain(xx, W, H)) : sh.kind === 'month' ? sceneMonth(xx, W, H) : sh.kind === 'balance' ? sceneBalance(xx, W, H) : sh.kind === 'plan' ? scenePlan(xx, W, H, findPlan(sh.arg)) : sh.kind === 'weight' ? sceneWeight(xx, W, H) : sh.kind === 'walk' ? sceneWalk(xx, W, H) : sh.kind === 'volume' ? sceneVolume(xx, W, H) : scenePR(xx, W, H, sh.arg);
+  const scene = xx => sh.kind === 'year' ? (sh.yk === 'part' ? sceneYearParts(xx, W, H) : sh.yk === 'ex' ? sceneYearEx(xx, W, H) : sceneYearVol(xx, W, H)) : sh.kind === 'train' ? (sh.tstyle === 'simple' ? sceneTrainSimple(xx, W, H) : sceneTrain(xx, W, H)) : sh.kind === 'month' ? sceneMonth(xx, W, H) : sh.kind === 'balance' ? sceneBalance(xx, W, H) : sh.kind === 'plan' ? scenePlan(xx, W, H, findPlan(sh.arg)) : sh.kind === 'weight' ? sceneWeight(xx, W, H) : sh.kind === 'walk' ? sceneWalk(xx, W, H) : sh.kind === 'volume' ? sceneVolume(xx, W, H) : scenePR(xx, W, H, sh.arg);
   if (solidBg()) {
     // 黒・白背景：内容ブロックをやや上寄りの中央へ（8pxに丸める）
     const probe = document.createElement('canvas').getContext('2d');
@@ -2959,7 +3077,7 @@ function renderShot() {
     T(x, '#WorkoutPlanner', W - M, H - 64, IMG.cap, { w: 600, c: C.dim, a: 'right' });
   } else scene(x);
   sh.blob = null; c.toBlob(b => sh.blob = b, 'image/png');
-  sh.name = `workout-${sh.kind}-${sh.date || today()}.png`;
+  sh.name = sh.kind === 'year' ? `workout-${volRange('year', sh.yoff || 0).s.slice(0, 4)}-${sh.yk}.png` : `workout-${sh.kind}-${sh.date || today()}.png`;
   const img = $('#shotImg'); if (img) img.src = c.toDataURL('image/png');
   if ($('#shPR')) {
     const pr = sh.kind === 'train' ? trainRows(sh.date).rows.filter(r => r.pr) : [];
@@ -2974,6 +3092,7 @@ async function shareShow(kind, arg) {
   if (kind === 'plan' && !findPlan(arg)) return;
   sh.kind = kind; sh.arg = arg; sh.date = today();
   if (kind === 'volume') { sh.vunit = volUnit; sh.voff = volOff; }
+  if (kind === 'year') { sh.yoff = volUnit === 'year' ? volOff : 0; sh.yk = sh.yk || 'vol'; }
   if (kind === 'month') sh.voff = volUnit === 'month' ? Math.max(-1, volOff) : 0;
   if (kind === 'train') sh.tstyle = sh.tstyle || 'simple';
   if (kind === 'weight') sh.wrange = sh.wrange || '1m';
@@ -2988,6 +3107,7 @@ async function shareShow(kind, arg) {
     ${kind === 'train' ? `<div style="margin-top:8px">${seg('shts', [['simple', '要点だけ'], ['detail', '全セット']], sh.tstyle)}</div>` : ''}
     ${kind === 'month' ? `<div style="margin-top:8px">${seg('shmo', [['0', '今月'], ['-1', '先月']], String(sh.voff))}</div>` : ''}
     ${kind === 'volume' ? `<div style="margin-top:8px">${seg('shvu', [['week', '今週'], ['month', '今月'], ['lastm', '先月']], sh.voff === -1 ? 'lastm' : sh.vunit)}</div>` : ''}
+    ${kind === 'year' ? `<div style="margin-top:8px">${seg('shyk', [['vol', '総重量'], ['part', '部位の伸び'], ['ex', '種目の伸び']], sh.yk)}</div>` : ''}
     ${kind === 'weight' ? `<div style="margin-top:8px">${seg('shwr', [['1m', '1か月'], ['3m', '3か月'], ['all', '全期間']], sh.wrange)}</div>` : ''}
     <div id="shPR"></div>
     <div class="shotwrap" id="shotWrap"><img class="shot" id="shotImg" alt="シェア用画像"></div>
@@ -3065,6 +3185,7 @@ document.addEventListener('click', e => {
     if (name === 'shratio') { sh.ratio = v; renderShot(); }
     if (name === 'shts') { sh.tstyle = v; renderShot(); }
     if (name === 'shmo') { sh.voff = +v; renderShot(); }
+    if (name === 'shyk') { sh.yk = v; renderShot(); }
     if (name === 'fslot') { fs.slot = v; if (fs.item) updFood(); }
     if (name === 'cslot') $('#panel').dataset.slot = v;
     if (name === 'mslot') { const m = mealsToday().find(x => x.id === $('#panel').dataset.mid); if (m) { m.slot = v; save(); renderHome(); } }
